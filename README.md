@@ -1,9 +1,9 @@
 # The Humans
 
-A capped, paid community of verified real people. No bots, no AI posts, no ads.
+A paid community of verified real people. No bots, no AI posts, no ads.
 
-- `landing/` is the website: `index.html` plus the API in `landing/api/` (waitlist with email alerts, Lemon Squeezy webhook, CSV export).
-- `server.js` runs the site as a Node.js app (Hostinger, any VPS). `landing/` also deploys to Vercel as is.
-- `DEPLOY.md` explains how to put it online on Hostinger or Vercel, with waitlist emails, the database and Lemon Squeezy payments.
+- `landing/` is the website: `index.html` plus the API in `landing/api/` (waitlist, Lemon Squeezy webhook, founder certificates and badges, CSV export) and `landing/lib/` (MySQL, email, templates).
+- `server.js` runs everything as one Node.js app (Hostinger Node.js web app or any server with MySQL).
+- `DEPLOY.md` explains how to put it online on Hostinger.
 
 Website: https://jointhehumans.com (once the domain is connected)

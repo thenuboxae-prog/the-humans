@@ -689,7 +689,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
       <details><summary>What happens after the first year?</summary><div class="a"><p>You can renew. We'll tell founders the renewal price well before their year ends, and founders will always keep their badge and seat number. You won't be charged automatically without being told first.</p></div></details>
       <details><summary>How do you check that I'm a real human?</summary><div class="a"><p>When you join the platform, you record a 10-second video selfie saying a short phrase we give you. A person on our team checks it. We don't scan ID documents and we don't use face-recognition AI.</p><p>Your video is only used to confirm you're real. It's never posted publicly or shared with anyone.</p></div></details>
       <details><summary>Do you use AI at all?</summary><div class="a"><p>Members don't post AI-written content, and AI-written posts are removed. Behind the scenes we may use ordinary software tools (like spam filters) to keep the place safe, but every post, answer and conversation inside comes from a person.</p></div></details>
-      <details><summary>How do I pay? Is it safe?</summary><div class="a"><p>Payments are handled by Lemon Squeezy, a trusted checkout used by thousands of creators. You can pay by card, PayPal, Apple Pay or Google Pay, from almost any country, and any sales tax is worked out for you at checkout. We never see or store your card details.</p><p>You get a receipt straight away, and we email your seat number and badge within 24 hours.</p></div></details>
+      <details><summary>How do I pay? Is it safe?</summary><div class="a"><p>Payments are handled by Lemon Squeezy, a trusted checkout used by thousands of creators. You can pay by card, PayPal, Apple Pay or Google Pay, from almost any country, and any sales tax is worked out for you at checkout. We never see or store your card details.</p><p>You get a receipt straight away, plus an email with your seat number, your Founding Human certificate and your badge to share.</p></div></details>
       <details><summary>Can I get a refund?</summary><div class="a"><p>Yes. If it's not for you, email us within 30 days of the platform opening to you and we'll refund you in full. No forms, no arguments.</p></div></details>
       <details><summary>Is this an investment? Will I earn money from it?</summary><div class="a"><p>No. A founding seat is a membership, not an investment. It doesn't come with shares, profit sharing or any financial return, and we never pay members out of other members' fees. You're paying for a better place to talk to people.</p></div></details>
       <details><summary>Who can join? Is it only in one country?</summary><div class="a"><p>Anyone 18 or older, anywhere in the world. The community starts in English, and we'll add more languages as members ask for them.</p></div></details>
@@ -744,7 +744,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
             <span data-checkout-label>Claim my founding seat: $99</span></a>
         </div>
         <p class="form-msg" data-checkout-msg role="status" aria-live="polite" style="margin-top:14px"></p>
-        <p class="consent" style="margin-top:6px">Secure checkout by Lemon Squeezy: card, PayPal, Apple Pay, Google Pay. We email your seat number within 24 hours.</p>
+        <p class="consent" style="margin-top:6px">Secure checkout by Lemon Squeezy: card, PayPal, Apple Pay, Google Pay. Your certificate and badge arrive by email right away.</p>
       </div>
     </div>
   </div>
@@ -810,7 +810,7 @@ if (CONFIG.checkoutUrl) {
     window.createLemonSqueezy();
     window.LemonSqueezy.Setup({ eventHandler: e => {
       if (e.event === "Checkout.Success") {
-        checkoutMsg.textContent = "Welcome, Founding Human. Check your inbox for your receipt.";
+        checkoutMsg.textContent = "Welcome, Founding Human. Check your inbox for your certificate and badge.";
       }
     }});
   };
@@ -819,7 +819,7 @@ if (CONFIG.checkoutUrl) {
   document.querySelectorAll("[data-checkout-label]").forEach(el => el.textContent = "Seats open 1 Jan: join the waitlist");
 }
 if (new URLSearchParams(location.search).has("welcome")) {
-  checkoutMsg.textContent = "Welcome, Founding Human. Check your inbox for your receipt.";
+  checkoutMsg.textContent = "Welcome, Founding Human. Check your inbox for your certificate and badge.";
   document.getElementById("join").scrollIntoView();
 }
 document.querySelectorAll("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.contactEmail; if (el.textContent.includes("@")) el.textContent = CONFIG.contactEmail; });

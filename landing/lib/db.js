@@ -1,0 +1,74 @@
+// MySQL storage (Hostinger "Databases → MySQL Databases").
+// Env: DB_HOST (often "localhost" on Hostinger), DB_PORT (3306), DB_USER, DB_PASSWORD, DB_NAME
+import mysql from "mysql2/promise";
+
+let pool, ready;
+
+export function dbConfigured() {
+  return Boolean(process.env.DB_USER && process.env.DB_NAME);
+}
+
+export async function db() {
+  if (!pool) {
+    pool = mysql.createPool({
+      host: process.env.DB_HOST || "localhost",
+      port: Number(process.env.DB_PORT) || 3306,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
+      connectionLimit: 5,
+      charset: "utf8mb4",
+      timezone: "Z",
+      dateStrings: true,
+    });
+  }
+  if (!ready) ready = createTables().catch((e) => { ready = null; throw e; });
+  await ready;
+  return pool;
+}
+
+// Tables are created automatically the first time the site uses the database.
+async function createTables() {
+  await pool.query(`CREATE TABLE IF NOT EXISTS waitlist (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    name VARCHAR(80) NOT NULL DEFAULT '',
+    country VARCHAR(80) NOT NULL DEFAULT '',
+    referrer VARCHAR(300) NOT NULL DEFAULT '',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  ) CHARACTER SET utf8mb4`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS founders (
+    seat INT AUTO_INCREMENT PRIMARY KEY,
+    order_id VARCHAR(64) NOT NULL UNIQUE,
+    order_number VARCHAR(32) NOT NULL DEFAULT '',
+    email VARCHAR(254) NOT NULL DEFAULT '',
+    name VARCHAR(120) NOT NULL DEFAULT '',
+    total VARCHAR(32) NOT NULL DEFAULT '',
+    currency VARCHAR(8) NOT NULL DEFAULT '',
+    status VARCHAR(16) NOT NULL DEFAULT 'paid',
+    test TINYINT(1) NOT NULL DEFAULT 0,
+    cert_token CHAR(32) NOT NULL UNIQUE,
+    paid_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    refunded_at DATETIME NULL,
+    email_sent_at DATETIME NULL
+  ) CHARACTER SET utf8mb4`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS rate_limits (
+    k VARCHAR(80) PRIMARY KEY,
+    hits INT NOT NULL,
+    reset_at DATETIME NOT NULL
+  ) CHARACTER SET utf8mb4`);
+}
+
+// Counts hits for a key within a time window (simple spam protection).
+export async function hit(key, windowSeconds) {
+  const p = await db();
+  await p.query(
+    `INSERT INTO rate_limits (k, hits, reset_at) VALUES (?, 1, DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? SECOND))
+     ON DUPLICATE KEY UPDATE
+       hits = IF(reset_at < UTC_TIMESTAMP(), 1, hits + 1),
+       reset_at = IF(reset_at < UTC_TIMESTAMP(), DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? SECOND), reset_at)`,
+    [key, windowSeconds, windowSeconds]
+  );
+  const [[row]] = await p.query("SELECT hits FROM rate_limits WHERE k = ?", [key]);
+  return row.hits;
+}
