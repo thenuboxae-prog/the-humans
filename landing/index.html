@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Humans: talk to real people again</title>
-<meta name="description" content="The Humans is a community of verified real people. No bots, no AI posts, no ads. Help build it: founding seats are open now, and closing soon.">
+<meta name="description" content="This new year, take a step toward a better tomorrow. The Humans is a community of verified real people: no bots, no AI posts, no ads. Founding seats are closing soon.">
 <meta property="og:title" content="The Humans: talk to real people again">
 <meta property="og:description" content="A community of verified real people. No bots, no AI posts, no ads. Founding seats are closing soon.">
 <meta property="og:type" content="website">
@@ -249,6 +249,27 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .badge b{font-family:var(--display);font-weight:400;font-size:18px;line-height:1}
 @media (max-width:700px){.badge{display:none}}
 
+/* new year */
+.ny{background:var(--card);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ny-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center}
+@media (max-width:900px){.ny-top{grid-template-columns:1fr}}
+.ny-year{position:relative;margin-bottom:30px;font-family:var(--display);font-size:clamp(96px,13vw,176px);line-height:.85;letter-spacing:-8px;color:var(--red)}
+.ny-year .hand{position:absolute;font-size:30px;letter-spacing:0;line-height:1.1;color:var(--ink)}
+.ny-year .n1{top:-28px;left:6px;transform:rotate(-5deg)}
+.ny-year .n2{bottom:-34px;right:6%;transform:rotate(-3deg)}
+.ny h2{font-size:clamp(38px,4.8vw,60px)}
+.ny .lead{margin-top:18px}
+.reasons{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+@media (max-width:900px){.reasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.reasons{grid-template-columns:1fr}}
+.reason{border:2px solid var(--ink);background:var(--paper);padding:26px 24px 28px;box-shadow:4px 4px 0 var(--ink)}
+.reason:nth-child(odd){transform:rotate(-.8deg)}.reason:nth-child(even){transform:rotate(.8deg)}
+.reason .k{font-family:var(--hand);font-weight:700;font-size:40px;line-height:.8;color:var(--red)}
+.reason h3{margin:12px 0 8px;font-size:22px}
+.reason p{font-size:17.5px;line-height:1.5;color:var(--ink2)}
+.ny-cta{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:center;text-align:center}
+.ny-cta .hand{font-size:28px}
+
 /* footer */
 footer{border-top:2px solid var(--ink);background:var(--card)}
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding:56px 28px 40px;max-width:1200px;margin:0 auto}
@@ -281,14 +302,14 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
 <!-- HERO -->
 <section class="wrap hero">
   <div>
-    <p class="eyebrow">Founding seats open now · Closing soon</p>
+    <p class="eyebrow">New year, new start · Founding seats closing soon</p>
     <h1 style="margin-top:20px">Talk to<br><span class="scribble">real people<svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 70 5, 140 19, 210 10 S 320 6, 356 13" fill="none" stroke="#C8402A" stroke-width="5" stroke-linecap="round"/></svg></span><br>again<span style="color:var(--red)">.</span></h1>
     <span class="hand note">yes, actual people. we check.</span>
     <p class="lead">Everyone is asking AI now. We're building a place where you ask a person instead: real people who talk, help, and back each other.</p>
     <p class="no">No bots. No AI posts. No ads. Just humans.</p>
     <div class="cta-row">
-      <a href="#join" class="btn">Join the waitlist (free)</a>
-      <a href="#seats" class="btn ghost">Founding seat: $99/year</a>
+      <a href="#join" class="btn">Claim my founding seat</a>
+      <a href="#join" class="btn ghost">Join the waitlist (free)</a>
     </div>
   </div>
 
@@ -312,10 +333,38 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
 <!-- TICKER -->
 <div class="ticker" aria-label="No bots, no AI posts, no ads, no algorithm, no data selling. Only humans.">
   <div class="row" aria-hidden="true">
-    <span>✕ NO BOTS</span><span>✕ NO AI POSTS</span><span>✕ NO ADS</span><span>✕ NO ALGORITHM</span><span>✕ NO DATA SELLING</span><span><b>✓ ONLY HUMANS</b></span><span><b>FOUNDING SEATS CLOSING SOON</b></span>
-    <span>✕ NO BOTS</span><span>✕ NO AI POSTS</span><span>✕ NO ADS</span><span>✕ NO ALGORITHM</span><span>✕ NO DATA SELLING</span><span><b>✓ ONLY HUMANS</b></span><span><b>FOUNDING SEATS CLOSING SOON</b></span>
+    <span>✕ NO BOTS</span><span>✕ NO AI POSTS</span><span>✕ NO ADS</span><span>✕ NO ALGORITHM</span><span>✕ NO DATA SELLING</span><span><b>✓ ONLY HUMANS</b></span><span><b>FOUNDING SEATS CLOSING SOON</b></span><span>★ NEW YEAR · NEW START</span>
+    <span>✕ NO BOTS</span><span>✕ NO AI POSTS</span><span>✕ NO ADS</span><span>✕ NO ALGORITHM</span><span>✕ NO DATA SELLING</span><span><b>✓ ONLY HUMANS</b></span><span><b>FOUNDING SEATS CLOSING SOON</b></span><span>★ NEW YEAR · NEW START</span>
   </div>
 </div>
+
+<!-- NEW YEAR -->
+<section class="ny sec" aria-labelledby="ny-h">
+  <div class="wrap">
+    <div class="ny-top">
+      <div class="ny-year" aria-hidden="true"><span class="hand n1">this is the year</span>2027<span class="hand n2">you talk to humans again.</span></div>
+      <div>
+        <p class="eyebrow">A new year, a better tomorrow</p>
+        <h2 id="ny-h" style="margin-top:16px">Make this the year you take one step toward a better tomorrow.</h2>
+        <p class="lead">Every January we promise ourselves more: more real conversations, more people who get us, more courage to try. This year, keep that promise. Be part of something valuable from the very first day, and help build a place the future will be glad exists.</p>
+      </div>
+    </div>
+
+    <div class="reasons">
+      <div class="reason"><span class="k">1</span><h3>Be there from day one</h3><p>Founders are the first names on the wall. Years from now, you can say: I helped build this.</p></div>
+      <div class="reason"><span class="k">2</span><h3>The best price it will ever be</h3><p>The founding price is only for early supporters. When founding seats close, the price goes up for everyone after you.</p></div>
+      <div class="reason"><span class="k">3</span><h3>Your voice shapes it</h3><p>Founders vote on the rules and on what gets built first. You aren't just joining something, you're shaping it.</p></div>
+      <div class="reason"><span class="k">4</span><h3>A badge money can't buy later</h3><p>Your numbered Founding seat and badge are yours for life. Once founding closes, nobody can get one again.</p></div>
+      <div class="reason"><span class="k">5</span><h3>Real people, real value</h3><p>Honest advice, real help, work and friendships with people who show up. Worth more than another year of scrolling.</p></div>
+      <div class="reason"><span class="k">6</span><h3>Zero risk</h3><p>Not for you? Ask within 30 days of launch and you get every cent back. No forms, no arguments.</p></div>
+    </div>
+
+    <div class="ny-cta">
+      <a href="#join" class="btn">Start 2027 as a Founding Human</a>
+      <span class="hand">founding seats are closing soon. don't miss your chance.</span>
+    </div>
+  </div>
+</section>
 
 <!-- WHY: LETTER -->
 <section id="why" class="sec">
@@ -545,7 +594,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
         <li>Your name on the Founders Wall</li>
         <li>A vote on what we build first</li>
       </ul>
-      <a href="#join" class="btn">Save my spot</a>
+      <a href="#join" class="btn">Claim my founding seat</a>
       <p class="tiny">Founding price ends when seats close · 30-day refund</p>
     </div>
   </div>
@@ -582,7 +631,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
   <div class="wrap">
     <p class="eyebrow">Founding seats are closing soon</p>
     <h2>Help build the most<br>human place online<span style="color:var(--red)">.</span></h2>
-    <p class="lead">No investors. No ads. It gets built by the people who join first. Someday people will wish they'd been there at the start. You can be one of the people who were.</p>
+    <p class="lead">Start the new year as part of something valuable. No investors. No ads. It gets built by the people who join first. Someday people will wish they'd been there at the start. You can be one of the people who were.</p>
     <p class="hand" style="font-size:32px;margin-top:18px;transform:rotate(-1.5deg)">don't let this one slip through your hands.</p>
 
     <div class="join-cards">
