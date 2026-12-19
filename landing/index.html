@@ -564,7 +564,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
       <details><summary>What happens after the first year?</summary><div class="a"><p>You can renew. We'll tell founders the renewal price well before their year ends, and founders will always keep their badge and seat number. You won't be charged automatically without being told first.</p></div></details>
       <details><summary>How do you check that I'm a real human?</summary><div class="a"><p>When you join the platform, you record a 10-second video selfie saying a short phrase we give you. A person on our team checks it. We don't scan ID documents and we don't use face-recognition AI.</p><p>Your video is only used to confirm you're real. It's never posted publicly or shared with anyone.</p></div></details>
       <details><summary>Do you use AI at all?</summary><div class="a"><p>Members don't post AI-written content, and AI-written posts are removed. Behind the scenes we may use ordinary software tools (like spam filters) to keep the place safe, but every post, answer and conversation inside comes from a person.</p></div></details>
-      <details><summary>How do I pay? Is it safe?</summary><div class="a"><p>For now we take payments through Buy Me a Coffee, which handles your card securely. We never see or store your card details. After you pay, we email your seat number and badge within 24 hours.</p></div></details>
+      <details><summary>How do I pay? Is it safe?</summary><div class="a"><p>Payments are handled by Lemon Squeezy, a trusted checkout used by thousands of creators. You can pay by card, PayPal, Apple Pay or Google Pay, from almost any country, and any sales tax is worked out for you at checkout. We never see or store your card details.</p><p>You get a receipt straight away, and we email your seat number and badge within 24 hours.</p></div></details>
       <details><summary>Can I get a refund?</summary><div class="a"><p>Yes. If it's not for you, email us within 30 days of the platform opening to you and we'll refund you in full. No forms, no arguments.</p></div></details>
       <details><summary>Is this an investment? Will I earn money from it?</summary><div class="a"><p>No. A founding seat is a membership, not an investment. It doesn't come with shares, profit sharing or any financial return, and we never pay members out of other members' fees. You're paying for a better place to talk to people.</p></div></details>
       <details><summary>Who can join? Is it only in one country?</summary><div class="a"><p>Anyone 18 or older, anywhere in the world. The community starts in English, and we'll add more languages as members ask for them.</p></div></details>
@@ -613,11 +613,12 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
           <li>Full refund within 30 days of launch</li>
         </ul>
         <div class="cta-row" style="margin-top:26px">
-          <a href="https://buymeacoffee.com" class="btn" data-bmc target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>
-            Back us on Buy Me a Coffee</a>
+          <a href="#waitlist" class="btn" data-checkout>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-checkout-label>Claim my founding seat: $99</span></a>
         </div>
-        <p class="consent" style="margin-top:14px">Secure card payment by Buy Me a Coffee. We email your seat number within 24 hours.</p>
+        <p class="form-msg" data-checkout-msg role="status" aria-live="polite" style="margin-top:14px"></p>
+        <p class="consent" style="margin-top:6px">Secure checkout by Lemon Squeezy: card, PayPal, Apple Pay, Google Pay. We email your seat number within 24 hours.</p>
       </div>
     </div>
   </div>
@@ -641,23 +642,56 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
 <script>
 /* ============ EDIT THESE ============ */
 const CONFIG = {
-  foundersJoined: 0,                       // update from your Buy Me a Coffee supporter count
+  foundersJoined: 0,                       // fallback only: the live number comes from /api/founders
   totalSeats: 10000,
-  buyMeACoffeeUrl: "https://buymeacoffee.com", // replace with your page link
+  checkoutUrl: "",                         // your Lemon Squeezy checkout link, e.g. "https://thehumans.lemonsqueezy.com/buy/xxxx". Empty = button points to the waitlist.
+  foundersEndpoint: "/api/founders",
   contactEmail: "hello@jointhehumans.com",
   waitlistEndpoint: "/api/waitlist"        // saves sign-ups (see DEPLOY.md). Empty = opens an email instead.
 };
 /* ==================================== */
 
 const pad = n => String(n).padStart(4, "0");
-const joined = Math.max(0, Math.min(CONFIG.foundersJoined, CONFIG.totalSeats));
-const next = pad(Math.min(joined + 1, CONFIG.totalSeats));
-document.querySelectorAll("[data-founders]").forEach(el => el.textContent = joined.toLocaleString("en-US"));
-document.querySelectorAll("[data-bar]").forEach(el => el.style.width = (joined / CONFIG.totalSeats * 100) + "%");
-document.querySelectorAll("[data-founders-sub]").forEach(el => el.textContent = `of ${CONFIG.totalSeats.toLocaleString("en-US")}. Seat #${next} is still open.`);
-document.querySelectorAll("[data-next-seat]").forEach(el => el.textContent = `Seat #${next} is waiting`);
-document.querySelectorAll("[data-badge-no]").forEach(el => el.textContent = "#" + next);
-document.querySelectorAll("[data-bmc]").forEach(el => el.href = CONFIG.buyMeACoffeeUrl);
+function showFounders(count, nextSeat) {
+  const joined = Math.max(0, Math.min(count, CONFIG.totalSeats));
+  const next = pad(Math.min(nextSeat || joined + 1, CONFIG.totalSeats));
+  document.querySelectorAll("[data-founders]").forEach(el => el.textContent = joined.toLocaleString("en-US"));
+  document.querySelectorAll("[data-bar]").forEach(el => el.style.width = (joined / CONFIG.totalSeats * 100) + "%");
+  document.querySelectorAll("[data-founders-sub]").forEach(el => el.textContent = joined >= CONFIG.totalSeats ? "All founding seats are taken. Join the waitlist." : `of ${CONFIG.totalSeats.toLocaleString("en-US")}. Seat #${next} is still open.`);
+  document.querySelectorAll("[data-next-seat]").forEach(el => el.textContent = `Seat #${next} is waiting`);
+  document.querySelectorAll("[data-badge-no]").forEach(el => el.textContent = "#" + next);
+}
+showFounders(CONFIG.foundersJoined);
+const isLive = location.protocol !== "file:";
+if (CONFIG.foundersEndpoint && isLive) {
+  fetch(CONFIG.foundersEndpoint).then(r => r.json()).then(d => { if (typeof d.count === "number" && d.count >= CONFIG.foundersJoined) showFounders(d.count, d.nextSeat); }).catch(() => {});
+}
+
+// Lemon Squeezy checkout (opens on top of the page)
+const checkoutMsg = document.querySelector("[data-checkout-msg]");
+if (CONFIG.checkoutUrl) {
+  const url = CONFIG.checkoutUrl + (CONFIG.checkoutUrl.includes("?") ? "&" : "?") + "embed=1";
+  document.querySelectorAll("[data-checkout]").forEach(el => { el.href = url; el.classList.add("lemonsqueezy-button"); });
+  const s = document.createElement("script");
+  s.src = "https://app.lemonsqueezy.com/js/lemon.js"; s.defer = true;
+  s.onload = () => {
+    if (!window.createLemonSqueezy) return;
+    window.createLemonSqueezy();
+    window.LemonSqueezy.Setup({ eventHandler: e => {
+      if (e.event === "Checkout.Success") {
+        checkoutMsg.textContent = "Welcome, Founding Human. Check your inbox for your receipt.";
+        setTimeout(() => fetch(CONFIG.foundersEndpoint).then(r => r.json()).then(d => showFounders(d.count || 0, d.nextSeat)).catch(() => {}), 4000);
+      }
+    }});
+  };
+  document.head.appendChild(s);
+} else {
+  document.querySelectorAll("[data-checkout-label]").forEach(el => el.textContent = "Seats open 1 Jan: join the waitlist");
+}
+if (new URLSearchParams(location.search).has("welcome")) {
+  checkoutMsg.textContent = "Welcome, Founding Human. Check your inbox for your receipt.";
+  document.getElementById("join").scrollIntoView();
+}
 document.querySelectorAll("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.contactEmail; if (el.textContent.includes("@")) el.textContent = CONFIG.contactEmail; });
 
 const form = document.getElementById("waitlist");
@@ -694,7 +728,7 @@ function showCount(n) {
   el.textContent = `${n.toLocaleString("en-US")} humans are already on the waitlist.`;
   el.hidden = false;
 }
-if (CONFIG.waitlistEndpoint && location.protocol !== "file:") {
+if (CONFIG.waitlistEndpoint && isLive) {
   fetch(CONFIG.waitlistEndpoint).then(r => r.json()).then(d => showCount(d.count || 0)).catch(() => {});
 }
 </script>

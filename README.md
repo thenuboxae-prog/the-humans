@@ -2,7 +2,7 @@
 
 A capped, paid community of verified real people. No bots, no AI posts, no ads.
 
-- `landing/` is the website: `index.html` plus the waitlist API in `landing/api/`.
-- `DEPLOY.md` explains how to put it online with Vercel and the free waitlist database.
+- `landing/` is the website: `index.html` plus the API in `landing/api/` (waitlist, Lemon Squeezy webhook, founders counter, CSV export).
+- `DEPLOY.md` explains how to put it online with Vercel, the free waitlist database and Lemon Squeezy payments.
 
 Website: https://jointhehumans.com (once the domain is connected)

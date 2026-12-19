@@ -26,14 +26,34 @@ About 15 minutes. You need a free GitHub account and a free Vercel account.
   `https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN`
 - Once 10 or more people have joined, the page shows "N humans are already on the waitlist." under the form.
 
-## 6. Connect your domain
+## 6. Take payments with Lemon Squeezy
+You can sign up as an individual. No company needed.
+
+1. Sign up at lemonsqueezy.com and create a store (for example `thehumans`). Complete identity verification and add your payout method (bank or PayPal) under **Settings → Payouts**.
+2. **Products → New product**: name it "Founding Member: The Humans", price **$99**, single payment. Under *Confirmation modal*, set the button link to `https://YOUR-SITE/?welcome=1`.
+3. Open the product, click **Share**, and copy the checkout link (it looks like `https://thehumans.lemonsqueezy.com/buy/...`).
+4. In `landing/index.html`, paste it into `checkoutUrl` in the `CONFIG` block. The "Claim my founding seat" button now opens the checkout on top of your page.
+5. Make the counter update itself: **Settings → Webhooks → +**
+   - URL: `https://YOUR-SITE/api/lemonsqueezy-webhook`
+   - Signing secret: type a long random password
+   - Events: tick `order_created` and `order_refunded`
+6. In Vercel, **Settings → Environment Variables**, add `LEMONSQUEEZY_WEBHOOK_SECRET` with the same signing secret, then redeploy.
+   - Optional: `LEMONSQUEEZY_VARIANT_ID` = your product's variant ID, so other products you sell later aren't counted.
+   - To try it with Lemon Squeezy's **test mode**, add `LEMONSQUEEZY_COUNT_TEST_ORDERS` = `true`. Remove it before launch.
+     Test orders stay in the database, so clear them before launch (ask Claude, or delete the `founders:*` keys in the Upstash console).
+
+Each paid order gets the next seat number (#0001, #0002, …). Refunds take the person off the counter but their seat number is not reused.
+Download your founders with seat numbers and emails:
+`https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN&list=founders`
+
+## 7. Connect your domain
 1. Buy `jointhehumans.com` at a registrar (Namecheap, Cloudflare, GoDaddy, etc.).
 2. In Vercel: **Settings → Domains → Add** `jointhehumans.com`, then follow the DNS instructions it shows at your registrar.
 
 ## Updating the page
 Edit the `CONFIG` block at the bottom of `landing/index.html`:
-- `foundersJoined`: set this to your Buy Me a Coffee supporter count after people pay.
-- `buyMeACoffeeUrl`: your Buy Me a Coffee page link.
+- `checkoutUrl`: your Lemon Squeezy checkout link (empty = the button points to the waitlist).
+- `foundersJoined`: a fallback number only. The live count comes from paid orders automatically.
 - `contactEmail`: the email people can write to.
 Upload the changed file to GitHub and Vercel redeploys automatically.
 
