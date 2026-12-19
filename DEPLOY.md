@@ -23,7 +23,7 @@ hPanel → **Websites → Add Website → Node.js web app → Import from GitHub
 |---|---|
 | Framework | Other (or Express) |
 | Root directory | `/` |
-| Node.js version | 20 or 22 |
+| Node.js version | 22 (or 20; not 18) |
 | Build / install | default (`npm install`) |
 | Entry file | `server.js` |
 | Domain | `jointhehumans.com` |
@@ -70,8 +70,9 @@ These values stay private on Hostinger. They're never in the code, which is publ
 4. Optional: `LEMONSQUEEZY_VARIANT_ID` (count only this product), and `LEMONSQUEEZY_COUNT_TEST_ORDERS` = `true` while testing in test mode. Remove it before launch, and delete test rows from the `founders` table (hPanel → phpMyAdmin).
 
 When someone pays:
-- They get the next seat number (#0001, #0002, …).
+- They get the next seat number (#0001, #0002, …) and a unique **Founder ID** like `TH-0001-K7QM-3XRP`.
 - They're emailed **"Welcome, Founding Human No. 0001"**, with their badge and a link to their personal certificate page. From there they can print it, save it as a PDF, or download the badge as PNG or SVG.
+- The Founder ID is printed on their certificate and badge, with a QR code. Anyone can check a badge is real at **jointhehumans.com/verify**. A made-up or copied ID fails, and refunded seats stop passing.
 - You get a **"New Founding Human"** email.
 - If an email fails to send, the next retry from Lemon Squeezy sends it.
 - A refund deactivates their certificate.
@@ -79,4 +80,4 @@ When someone pays:
 Download founders: `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN&list=founders`
 
 ## Running it elsewhere
-Any server with Node.js 18+ and MySQL: run `npm install`, then `npm start`. It uses the `PORT` variable (default 3000) and the same environment variables.
+Any server with Node.js 20+ and MySQL: run `npm install`, then `npm start`. It uses the `PORT` variable (default 3000) and the same environment variables.

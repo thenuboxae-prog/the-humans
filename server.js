@@ -1,5 +1,5 @@
 // Runs The Humans as a normal Node.js app (Hostinger Business/Cloud "Node.js web app", a VPS, etc.).
-// Serves landing/index.html, the API routes in landing/api, founder certificates and badges. Node 18+.
+// Serves landing/index.html, the API routes in landing/api, founder certificates, badges and the public verify page. Node 20+.
 // Run `npm install` once (Hostinger does this for you), then `npm start`.
 import http from "node:http";
 import fs from "node:fs/promises";
@@ -16,6 +16,7 @@ const routes = {
   "/api/lemonsqueezy-webhook": () => import("./landing/api/lemonsqueezy-webhook.js"),
   "/certificate": () => import("./landing/api/certificate.js"),
   "/badge.svg": () => import("./landing/api/badge.js"),
+  "/verify": () => import("./landing/api/verify.js"),
 };
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml",

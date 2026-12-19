@@ -22,8 +22,8 @@ export async function GET(request) {
   let rows;
   if (founders) {
     const [list] = await p.query("SELECT * FROM founders ORDER BY seat");
-    rows = [["seat", "paid_at", "email", "name", "total", "currency", "status", "order_number", "test", "certificate_emailed", "certificate_link"],
-      ...list.map((f) => ["#" + seatNo(f.seat), f.paid_at, f.email, f.name, f.total, f.currency, f.status, f.order_number, f.test ? "yes" : "no",
+    rows = [["seat", "founder_id", "paid_at", "email", "name", "total", "currency", "status", "order_number", "test", "certificate_emailed", "certificate_link"],
+      ...list.map((f) => ["#" + seatNo(f.seat), f.founder_id || "", f.paid_at, f.email, f.name, f.total, f.currency, f.status, f.order_number, f.test ? "yes" : "no",
         f.email_sent_at || "no", `${SITE()}/certificate?c=${f.cert_token}`])];
   } else {
     const [list] = await p.query("SELECT * FROM waitlist ORDER BY id");

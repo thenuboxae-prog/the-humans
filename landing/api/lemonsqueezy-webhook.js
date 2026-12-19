@@ -3,7 +3,7 @@
 // Env: LEMONSQUEEZY_WEBHOOK_SECRET (required), LEMONSQUEEZY_VARIANT_ID (optional),
 //      LEMONSQUEEZY_COUNT_TEST_ORDERS="true" (optional, for test mode)
 import crypto from "node:crypto";
-import { db, dbConfigured } from "../lib/db.js";
+import { db, dbConfigured, ensureFounderId } from "../lib/db.js";
 import { mailConfigured, sendMail } from "../lib/mail.js";
 import { founderEmail, founderAlert } from "../lib/templates.js";
 
@@ -51,6 +51,7 @@ export async function POST(request) {
      crypto.randomBytes(16).toString("hex"), a.created_at ? new Date(a.created_at).toISOString().slice(0, 19).replace("T", " ") : null]
   ).catch((err) => { if (err.code !== "ER_DUP_ENTRY") throw err; }); // two retries at the same moment
   const [[f]] = await p.query("SELECT * FROM founders WHERE order_id = ?", [id]);
+  await ensureFounderId(p, f); // unique, checkable ID printed on the certificate and badge
 
   // Email the certificate once. Lemon Squeezy retries if we fail, so a later retry sends it.
   if (f.status === "paid" && !f.email_sent_at && f.email && mailConfigured()) {
