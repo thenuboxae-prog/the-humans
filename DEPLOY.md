@@ -42,6 +42,12 @@ You can sign up as an individual. No company needed.
    - To try it with Lemon Squeezy's **test mode**, add `LEMONSQUEEZY_COUNT_TEST_ORDERS` = `true`. Remove it before launch.
      Test orders stay in the database, so clear them before launch (ask Claude, or delete the `founders:*` keys in the Upstash console).
 
+7. Turn on the live seat meter: in Vercel add `FOUNDING_BATCH_SIZE` (for example `300`) and redeploy.
+   This is the size of **Founding Batch 1**. Visitors never see this number. They only see how full the batch is
+   ("Seats are open", "Filling up: 60% claimed", "Almost full: only a few seats left", "Batch 1 is full").
+   It's driven by real paid orders, so the urgency is always true. When Batch 1 sells out, the buttons switch to the waitlist.
+   To open a second batch, raise the number (for example to `600`) and the page shows seats as open again.
+
 Each paid order gets the next seat number (#0001, #0002, …). Refunds are marked in the list, and their seat number is not reused.
 The page never shows how many people have paid. Only you can see that, in the export below.
 Download your founders with seat numbers and emails:

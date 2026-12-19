@@ -270,6 +270,87 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .ny-cta{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:center;text-align:center}
 .ny-cta .hand{font-size:28px}
 
+/* urgency: top bar, seat meter, mobile sticky CTA */
+.topbar{display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap;background:var(--red);color:var(--paper);text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.5px;padding:10px 16px;text-align:center;border-bottom:2px solid var(--ink)}
+.topbar:hover{color:var(--paper);background:#B23722}
+.topbar b{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.tb-short{display:none}
+.pulse{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block;animation:pulse 1.4s ease-in-out infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.seatcard{margin-top:42px;width:330px;max-width:100%;background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 20px 22px;transform:rotate(1.5deg);font-family:var(--mono)}
+.seatcard .lbl{font-size:12px;letter-spacing:1px;display:flex;align-items:center;gap:8px;color:var(--red);font-weight:600}
+.seatcard .ttl{font-family:var(--display);font-size:36px;line-height:1.05;letter-spacing:-1px;margin-top:8px;color:var(--ink)}
+.seatcard .sub{font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
+.seatcard .btn{width:100%;margin-top:16px}
+.meter{position:relative;height:16px;border:2px solid var(--ink);background:var(--paper);margin-top:14px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#A9331F 10px 20px);background-size:28px 28px;transition:width 1.6s cubic-bezier(.2,.7,.2,1);animation:stripes 1s linear infinite}
+.meter.wait i{width:38%;animation:stripes 1s linear infinite,slide 2.2s ease-in-out infinite;transition:none}
+@keyframes stripes{to{background-position:28px 0}}
+@keyframes slide{0%{left:-40%}100%{left:100%}}
+.meter-row{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.5px;color:var(--muted);margin-top:6px}
+.join-meter{max-width:560px;margin:34px auto 0;text-align:left;font-family:var(--mono)}
+.join-meter .ttl{font-family:var(--display);font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.join-meter .ttl .pulse{color:var(--red)}
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink);transform:translateY(110%);transition:transform .25s ease}
+.mcta.show{transform:none}
+.mcta .st{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;line-height:1.35;color:var(--ink)}
+.mcta .st b{display:flex;align-items:center;gap:6px;color:var(--red)}
+.mcta .btn{min-height:46px;padding:10px 14px;font-size:14px;white-space:nowrap}
+@media (max-width:760px){.mcta{display:flex}body{padding-bottom:76px}}
+@media (prefers-reduced-motion:reduce){.pulse,.meter i,.meter.wait i{animation:none}.meter.wait i{left:0}}
+
+/* mobile tuning */
+@media (max-width:600px){
+  body{font-size:18px}
+  .wrap{padding:0 18px}
+  .nav{padding:12px 18px}
+  .sec{padding:68px 0}
+  .sec-head{margin-bottom:34px}
+  h2{font-size:clamp(34px,9.6vw,44px);letter-spacing:-1.2px}
+  .lead{font-size:19px}
+  .topbar{flex-wrap:nowrap;font-size:12px;padding:9px 14px;gap:8px;letter-spacing:0}
+  .tb-long{display:none}.tb-short{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero{padding-top:26px;padding-bottom:52px;gap:8px}
+  .hero .eyebrow{font-size:12px;letter-spacing:1px}
+  .hero h1{margin-top:12px!important}
+  .hero .note,.hero .no{display:none}
+  .cta-row{margin-top:24px;gap:10px}
+  .hero h1{font-size:clamp(50px,15vw,64px);letter-spacing:-2px}
+  .hero .note{font-size:25px;margin-top:16px}
+  .hero .lead{font-size:19px}
+  .cta-row .btn{width:100%}
+  .stack .tag{display:none}
+  .seatcard{width:100%;margin-top:26px;transform:none}
+  .ticker{font-size:13px}
+  .letter{padding:36px 20px 28px}
+  .letter p{font-size:18.5px;line-height:34px}
+  .letter .greet{font-size:30px}
+  .side-notes .big-q{font-size:30px}
+  .mini .who{min-height:0}
+  .feat{padding:26px 22px 28px}
+  .session{padding:30px 22px}
+  .session h3{font-size:36px}
+  .compare{font-size:16px}
+  .compare th,.compare td{padding:12px 12px}
+  .compare td:first-child{width:auto}
+  .ny-year{letter-spacing:-5px}
+  .ny-year .hand{font-size:24px}
+  .reasons{margin-top:44px;gap:18px}
+  .reason{transform:none!important;padding:20px 18px 22px;display:grid;grid-template-columns:34px 1fr;column-gap:10px}
+  .reason .k{font-size:34px;grid-row:span 2}
+  .reason h3{margin:2px 0 6px;font-size:20px}
+  .reason p{font-size:16.5px}
+  .ticket{padding:26px 20px;transform:none}
+  .ticket .price b{font-size:64px}
+  .seats .pts{font-size:19px}
+  summary{font-size:19px}
+  .join h2{font-size:clamp(36px,10vw,46px)}
+  .jc{padding:28px 20px;box-shadow:5px 5px 0 var(--ink)}
+  .jc h3{font-size:28px}
+  .foot{padding:44px 18px 30px;gap:28px}
+  .legal{padding:16px 18px 22px}
+}
+
 /* footer */
 footer{border-top:2px solid var(--ink);background:var(--card)}
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding:56px 28px 40px;max-width:1200px;margin:0 auto}
@@ -283,6 +364,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
 </head>
 <body>
 
+<a href="#join" class="topbar" data-topbar><span class="pulse" aria-hidden="true"></span><span class="tb-long" data-seat-line>Founding Batch 1 is open. Seats close when it's full.</span><span class="tb-short" data-seat-mini>Founding Batch 1 · closes when full</span><b>Join now →</b></a>
 <header>
   <nav class="nav" aria-label="Main">
     <a href="#top" class="logo">the humans<i>.</i></a>
@@ -293,7 +375,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
       <li><a href="#seats">Seats</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#join" class="btn">Join the waitlist</a>
+    <a href="#join" class="btn">Join now</a>
   </nav>
 </header>
 
@@ -308,24 +390,26 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
     <p class="lead">Everyone is asking AI now. We're building a place where you ask a person instead: real people who talk, help, and back each other.</p>
     <p class="no">No bots. No AI posts. No ads. Just humans.</p>
     <div class="cta-row">
-      <a href="#join" class="btn">Claim my founding seat</a>
-      <a href="#join" class="btn ghost">Join the waitlist (free)</a>
+      <a href="#join" class="btn">Join now: be a Founding Human</a>
+      <a href="#waitlist" class="btn ghost">Join the waitlist (free)</a>
     </div>
   </div>
 
-  <div class="stack" aria-hidden="true">
-    <div class="tag">
+  <div class="stack">
+    <div class="tag" aria-hidden="true">
       <span class="tape"></span>
       <div class="hello">HELLO</div>
       <div class="my">my name is</div>
       <div class="name">a real person</div>
       <div class="foot"><span>VERIFIED HUMAN</span><span>SEAT #0001</span></div>
     </div>
-    <div class="counter">
-      <div class="lbl"><span class="dot"></span>FOUNDING SEATS · OPEN NOW</div>
-      <div class="big" style="font-size:40px">Closing soon</div>
-      <div class="sub" style="margin-top:8px;font-size:13px;line-height:1.5">When they're gone, they're gone. The price goes up and founding status never comes back.</div>
-      <div class="hand" style="font-size:24px;margin-top:10px;transform:rotate(-2deg)">don't wait on this one →</div>
+    <div class="seatcard" role="status" aria-live="polite">
+      <div class="lbl"><span class="pulse" aria-hidden="true"></span>FOUNDING BATCH 1 · LIVE</div>
+      <div class="ttl" data-seat-title>Seats are open</div>
+      <div class="meter wait" data-seat-meter aria-hidden="true"><i data-seat-fill></i></div>
+      <div class="meter-row"><span>OPEN</span><span>CLOSED</span></div>
+      <div class="sub" data-seat-sub>First in get the lowest seat numbers. When Batch 1 is full, founding seats close.</div>
+      <a href="#join" class="btn" data-seat-cta>Claim my seat now →</a>
     </div>
   </div>
 </section>
@@ -360,7 +444,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
     </div>
 
     <div class="ny-cta">
-      <a href="#join" class="btn">Start 2027 as a Founding Human</a>
+      <a href="#join" class="btn">Join now: be a Founding Human</a>
       <span class="hand">founding seats are closing soon. don't miss your chance.</span>
     </div>
   </div>
@@ -594,7 +678,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
         <li>Your name on the Founders Wall</li>
         <li>A vote on what we build first</li>
       </ul>
-      <a href="#join" class="btn">Claim my founding seat</a>
+      <a href="#join" class="btn">Join now: be a Founding Human</a>
       <p class="tiny">Founding price ends when seats close · 30-day refund</p>
     </div>
   </div>
@@ -633,6 +717,11 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
     <h2>Help build the most<br>human place online<span style="color:var(--red)">.</span></h2>
     <p class="lead">Start the new year as part of something valuable. No investors. No ads. It gets built by the people who join first. Someday people will wish they'd been there at the start. You can be one of the people who were.</p>
     <p class="hand" style="font-size:32px;margin-top:18px;transform:rotate(-1.5deg)">don't let this one slip through your hands.</p>
+    <div class="join-meter">
+      <div class="ttl"><span class="pulse" aria-hidden="true"></span><span data-seat-title>Seats are open</span></div>
+      <div class="meter wait" data-seat-meter aria-hidden="true"><i data-seat-fill></i></div>
+      <div class="meter-row"><span data-seat-short>FOUNDING BATCH 1</span><span>CLOSES WHEN FULL</span></div>
+    </div>
 
     <div class="join-cards">
       <div class="jc">
@@ -692,16 +781,70 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
   <div class="legal"><span>© 2026 The Humans · jointhehumans.com</span><span>Founding membership is not an investment and carries no financial return.</span></div>
 </footer>
 
+<div class="mcta" data-mcta>
+  <div class="st"><b><span class="pulse" aria-hidden="true"></span><span data-seat-title>Seats are open</span></b><span data-seat-mini>Founding Batch 1 · closes when full</span></div>
+  <a href="#join" class="btn" data-seat-cta>Join now</a>
+</div>
+
 <script>
 /* ============ EDIT THESE ============ */
 const CONFIG = {
   checkoutUrl: "",                         // your Lemon Squeezy checkout link, e.g. "https://thehumans.lemonsqueezy.com/buy/xxxx". Empty = button points to the waitlist.
   contactEmail: "hello@jointhehumans.com",
+  seatsEndpoint: "/api/seats",             // live batch status (set FOUNDING_BATCH_SIZE in Vercel)
   waitlistEndpoint: "/api/waitlist"        // saves sign-ups (see DEPLOY.md). Empty = opens an email instead.
 };
 /* ==================================== */
 
 const isLive = location.protocol !== "file:";
+
+// Founding batch status: real numbers only, shown as a share of a batch size only you know.
+const $$ = sel => document.querySelectorAll(sel);
+function showSeats({ status = "open", percent = null } = {}) {
+  const text = {
+    open: percent !== null && percent >= 25
+      ? { title: "Filling up", sub: `${percent}% of Founding Batch 1 is claimed. When it's full, founding seats close.`, line: `${percent}% of Founding Batch 1 claimed. Don't miss your seat.`, mini: `${percent}% of Batch 1 claimed` }
+      : { title: "Seats are open", sub: "First in get the lowest seat numbers. When Batch 1 is full, founding seats close.", line: "Founding Batch 1 is open. Seats close when it's full.", mini: "Founding Batch 1 · closes when full" },
+    almost: { title: "Almost full", sub: "Only a few founding seats are left in Batch 1. When they're gone, they're gone.", line: "Only a few founding seats left. Join before they're gone.", mini: "Only a few seats left" },
+    full: { title: "Batch 1 is full", sub: "Founding Batch 1 is sold out. Join the waitlist to be first for the next batch.", line: "Founding Batch 1 is full. Join the waitlist for the next batch.", mini: "Join the waitlist" }
+  }[status] || {};
+  $$("[data-seat-title]").forEach(el => el.textContent = text.title);
+  $$("[data-seat-sub]").forEach(el => el.textContent = text.sub);
+  $$("[data-seat-line]").forEach(el => el.textContent = text.line);
+  $$("[data-seat-mini]").forEach(el => el.textContent = text.mini);
+  if (percent !== null) $$("[data-seat-meter]").forEach(m => {
+    m.classList.remove("wait");
+    const fill = m.querySelector("i");
+    requestAnimationFrame(() => requestAnimationFrame(() => fill.style.width = Math.max(percent, 3) + "%"));
+  });
+  if (percent !== null) $$("[data-seat-short]").forEach(el => el.textContent = `BATCH 1 · ${percent}% CLAIMED`);
+  if (status === "full") {
+    $$("[data-seat-cta]").forEach(el => { el.href = "#waitlist"; el.textContent = "Join the waitlist"; });
+    $$("[data-checkout]").forEach(el => { const c = el.cloneNode(true); c.classList.remove("lemonsqueezy-button"); c.href = "#waitlist"; c.querySelector("[data-checkout-label]").textContent = "Batch 1 is full: join the waitlist"; el.replaceWith(c); });
+    CONFIG.checkoutUrl = "";
+  }
+}
+showSeats();
+if (CONFIG.seatsEndpoint && isLive) {
+  fetch(CONFIG.seatsEndpoint).then(r => r.json()).then(showSeats).catch(() => {});
+}
+
+// Mobile: sticky "Join now" bar after the hero, hidden while the join section is on screen.
+const mcta = document.querySelector("[data-mcta]");
+if (mcta) {
+  const heroCta = document.querySelector(".hero .cta-row"), cards = document.querySelector(".join-cards");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const pastHero = heroCta.getBoundingClientRect().bottom < 0;
+    const c = cards.getBoundingClientRect();
+    const atJoin = c.top < innerHeight && c.bottom > 0;
+    mcta.classList.toggle("show", pastHero && !atJoin);
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
 
 // Lemon Squeezy checkout (opens on top of the page)
 const checkoutMsg = document.querySelector("[data-checkout-msg]");
