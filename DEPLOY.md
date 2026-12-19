@@ -91,6 +91,8 @@ Notes:
 - Refund from your PayPal account (Activity → the payment → Refund). A **full** refund deactivates the certificate automatically. A partial refund keeps the seat.
 - Lemon Squeezy still works if you ever set it up (`LEMONSQUEEZY_WEBHOOK_SECRET`), but the page now uses PayPal.
 
+Before paying, buyers type their **full name** (exactly as it appears on the certificate), **email** (where the certificate is sent) and **phone**. These are used instead of the PayPal account's name and email. The PayPal email is kept too, in the founders download.
+
 When someone pays:
 - They get the next seat number (#0001, #0002, …) and a unique **Founder ID** like `TH-0001-K7QM-3XRP`.
 - They're emailed **"Welcome, Founding Human No. 0001"**, with their badge and a link to their personal certificate page. From there they can print it, save it as a PDF, or download the badge as PNG or SVG.
@@ -100,6 +102,7 @@ When someone pays:
 - A refund deactivates their certificate.
 
 Download founders: `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN&list=founders`
+Download checkouts (everyone who typed their details before paying, with paid yes/no, useful for following up): `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN&list=checkouts`
 
 ## Running it elsewhere
 Any server with Node.js 20+ and MySQL: run `npm install`, then `npm start`. It uses the `PORT` variable (default 3000) and the same environment variables.

@@ -241,6 +241,13 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 @media (max-width:520px){.f-row{grid-template-columns:1fr}}
 .f-row>div{display:flex;flex-direction:column;gap:6px}
 .consent{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.5}
+[hidden]{display:none!important}
+.buyer{margin-top:28px;border-top:2px dashed var(--ink);padding-top:22px;gap:14px}
+.buyer .field{display:flex;flex-direction:column;gap:6px}
+.buyer input[aria-invalid="true"]{border-color:var(--red);background:#FBEDEA}
+.pstep{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:10px}
+.pstep b{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--ink);color:var(--paper);font-size:14px}
+.pp-wrap .pstep{margin:0 0 14px}
 .pp-wrap{margin-top:26px;max-width:420px;background:#fff;border:2px solid var(--ink);padding:16px 16px 4px}
 .form-msg a{color:var(--ink)}.form-msg .fid{font:600 16px var(--mono);color:var(--ink);letter-spacing:.5px;white-space:nowrap}
 .form-msg{font-family:var(--hand);font-size:26px;color:var(--red);font-weight:700;min-height:1em}
@@ -746,7 +753,14 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span data-checkout-label>Claim my founding seat: $99</span></a>
         </div>
-        <div class="pp-wrap" data-paypal hidden><div id="paypal-buttons"></div></div>
+        <form id="buyer" class="buyer" data-buyer hidden novalidate>
+          <p class="pstep"><b>1</b> Your details</p>
+          <div class="field"><label for="b-name">Full name, as it should appear on your certificate</label><input id="b-name" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Priya Sharma" required></div>
+          <div class="field"><label for="b-email">Email (your certificate and badge are sent here)</label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+          <div class="field"><label for="b-phone">Phone, with country code</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+971 50 123 4567" required></div>
+          <p class="consent">Used only for your seat, your certificate and updates about The Humans. Never shared, never sold.</p>
+        </form>
+        <div class="pp-wrap" data-paypal hidden><p class="pstep"><b>2</b> Pay $99 securely</p><div id="paypal-buttons"></div></div>
         <p class="form-msg" data-checkout-msg role="status" aria-live="polite" style="margin-top:14px"></p>
         <p class="consent" style="margin-top:6px" data-pay-note>Secure checkout by PayPal: pay with PayPal or a debit/credit card. Your certificate and badge arrive by email right away.</p>
       </div>
@@ -806,6 +820,26 @@ const checkoutMsg = document.querySelector("[data-checkout-msg]");
 const say = (html) => { checkoutMsg.innerHTML = html; };
 const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
   .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok && !d.retry) throw new Error(d.error || "Something went wrong. Please try again."); return d; });
+// Step 1: name (for the certificate), email and phone, checked before PayPal opens.
+const buyerForm = document.getElementById("buyer");
+const buyer = () => Object.fromEntries(new FormData(buyerForm));
+const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function checkBuyer() {
+  const b = buyer(), name = b.name.trim(), digits = b.phone.replace(/\D/g, "").length;
+  const problems = [
+    [name.length < 2, "name", "Please enter your full name, as you'd like it on your certificate."],
+    [!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim()), "email", "Please enter a valid email address. Your certificate is sent there."],
+    [digits < 7 || digits > 15, "phone", "Please enter your phone number with the country code, e.g. +971 50 123 4567."],
+  ];
+  buyerForm.querySelectorAll("input").forEach(i => i.removeAttribute("aria-invalid"));
+  const bad = problems.find(p => p[0]);
+  if (!bad) { say(""); return true; }
+  const input = buyerForm.elements[bad[1]];
+  input.setAttribute("aria-invalid", "true"); input.focus(); say(bad[2]);
+  return false;
+}
+buyerForm.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+buyerForm.addEventListener("submit", e => e.preventDefault());
 const noPayments = () => document.querySelectorAll("[data-checkout-label]").forEach(el => el.textContent = "Seats open 1 Jan: join the waitlist");
 
 if (isLive) {
@@ -818,18 +852,21 @@ if (isLive) {
       if (!window.paypal) return;
       document.querySelector("[data-checkout]").closest(".cta-row").style.display = "none";
       document.querySelector("[data-paypal]").hidden = false;
+      buyerForm.hidden = false;
       window.paypal.Buttons({
         style: { layout: "vertical", color: "black", shape: "rect", label: "pay", height: 48 },
-        createOrder: () => { say(""); return post("/api/paypal/create-order").then(d => d.id); },
+        onClick: (data, actions) => checkBuyer() ? actions.resolve() : actions.reject(),
+        createOrder: () => { say(""); return post("/api/paypal/create-order", buyer()).then(d => d.id, err => { checkBuyer(); throw err; }); },
         onApprove: (data, actions) => {
           say("Confirming your payment…");
           return post("/api/paypal/capture-order", { orderID: data.orderID }).then(d => {
             if (d.retry) { say("That card was declined. Please try another card or PayPal."); return actions.restart(); }
             if (d.pending) return say("Thank you! PayPal is still processing your payment. As soon as it clears, your seat and certificate arrive by email.");
             document.querySelector("[data-paypal]").hidden = true;
+            buyerForm.hidden = true;
             say(`Welcome, Founding Human No. ${d.seat}!<br><span style="font-size:20px">Your Founder ID: <code class="fid">${d.founderId}</code></span>` +
               (d.certificate ? `<br><a href="${d.certificate}" target="_blank" rel="noopener">Open my certificate →</a>` : "") +
-              `<br><span style="font-size:20px">${d.emailed ? "Your certificate and badge are in your inbox too." : "Your certificate and badge are on their way to your inbox."}</span>`);
+              `<br><span style="font-size:20px">${d.emailed ? "We've also emailed your certificate and badge to" : "Your certificate and badge are on their way to"} <b>${esc(buyer().email)}</b>.</span>`);
           });
         },
         onCancel: () => say("No problem. Your seat is still waiting whenever you're ready."),

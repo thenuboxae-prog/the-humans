@@ -157,7 +157,8 @@ export function waitlistAlert({ name, email, country, referrer, count }) {
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n") };
 }
 export function founderAlert(f) {
-  const rows = [["Seat", `No. ${seatNo(f.seat)}`], ["Founder ID", f.founder_id || "-"], ["Name", f.name || "-"], ["Email", f.email], ["Paid", `${f.total} ${f.currency}`], ["Order", f.order_number], ["Certificate", `${SITE()}/certificate?c=${f.cert_token}`]];
+  const rows = [["Seat", `No. ${seatNo(f.seat)}`], ["Founder ID", f.founder_id || "-"], ["Name", f.name || "-"], ["Email", f.email], ["Phone", f.phone || "-"],
+    ...(f.payer_email && f.payer_email !== f.email ? [["PayPal account", f.payer_email]] : []), ["Paid", `${f.total} ${f.currency}`], ["Order", f.order_number], ["Certificate", `${SITE()}/certificate?c=${f.cert_token}`]];
   return { subject: `New Founding Human: No. ${seatNo(f.seat)} ${f.name || f.email}`,
     html: `<p style="font-family:Georgia,serif;font-size:20px"><b>New Founding Human</b></p>${alertTable(rows)}`, text: rows.map(([k, v]) => `${k}: ${v}`).join("\n") };
 }

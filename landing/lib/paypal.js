@@ -50,11 +50,16 @@ export async function seatFromOrder(order) {
     return { error: "amount" };
   }
   const p = await db();
-  const name = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(" ");
+  // Use the name, email and phone the buyer typed on our page; the PayPal account's details are only a fallback.
+  const [[buyer]] = await p.query("SELECT name, email, phone FROM checkouts WHERE order_id = ?", [order.id]);
+  const payerName = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(" ");
   const { f, created } = await recordFounder(p, {
-    orderId: `pp_${order.id}`, orderNumber: cap.id, email: order.payer?.email_address, name,
+    orderId: `pp_${order.id}`, orderNumber: cap.id,
+    name: buyer?.name || payerName, email: buyer?.email || order.payer?.email_address, phone: buyer?.phone || order.payer?.phone?.phone_number?.national_number || "",
+    payerEmail: order.payer?.email_address,
     total: `$${cap.amount.value}`, currency: CURRENCY, test: !isLive(), paidAt: cap.create_time,
   });
+  if (buyer) await p.query("UPDATE checkouts SET paid_at = COALESCE(paid_at, UTC_TIMESTAMP()) WHERE order_id = ?", [order.id]);
   let emailError = null;
   try { await emailFounder(p, f); } catch (err) { emailError = err; console.error("founder email failed", err); }
   return { ok: true, f, created, emailed: Boolean(f.email_sent_at), emailError };

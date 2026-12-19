@@ -50,18 +50,36 @@ async function createTables() {
     test TINYINT(1) NOT NULL DEFAULT 0,
     cert_token CHAR(32) NOT NULL UNIQUE,
     founder_id VARCHAR(32) NULL UNIQUE,
+    phone VARCHAR(32) NOT NULL DEFAULT '',
+    payer_email VARCHAR(254) NOT NULL DEFAULT '',
     paid_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     refunded_at DATETIME NULL,
     email_sent_at DATETIME NULL
   ) CHARACTER SET utf8mb4`);
-  // Tables made before Founder IDs existed get the column added.
-  const [cols] = await pool.query("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'founders' AND COLUMN_NAME = 'founder_id'");
-  if (!cols.length) await pool.query("ALTER TABLE founders ADD COLUMN founder_id VARCHAR(32) NULL UNIQUE AFTER cert_token");
+  // Tables made by an older version of the site get the new columns added.
+  await addColumn("founders", "founder_id", "VARCHAR(32) NULL UNIQUE AFTER cert_token");
+  await addColumn("founders", "phone", "VARCHAR(32) NOT NULL DEFAULT '' AFTER name");
+  await addColumn("founders", "payer_email", "VARCHAR(254) NOT NULL DEFAULT '' AFTER email");
+  // Details people type before paying (name for the certificate, email, phone), keyed by PayPal order.
+  await pool.query(`CREATE TABLE IF NOT EXISTS checkouts (
+    order_id VARCHAR(64) PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    phone VARCHAR(32) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    paid_at DATETIME NULL,
+    INDEX (email)
+  ) CHARACTER SET utf8mb4`);
   await pool.query(`CREATE TABLE IF NOT EXISTS rate_limits (
     k VARCHAR(80) PRIMARY KEY,
     hits INT NOT NULL,
     reset_at DATETIME NOT NULL
   ) CHARACTER SET utf8mb4`);
+}
+
+async function addColumn(table, column, ddl) {
+  const [cols] = await pool.query("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?", [table, column]);
+  if (!cols.length) await pool.query(`ALTER TABLE ${table} ADD COLUMN ${column} ${ddl}`);
 }
 
 // Counts hits for a key within a time window (simple spam protection).
