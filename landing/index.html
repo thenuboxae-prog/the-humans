@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Humans: talk to real people again</title>
+<meta name="description" content="The Humans is a capped, paid community of verified real people. No bots, no AI posts, no ads. 10,000 founding seats at $99 for the first year.">
+<meta property="og:title" content="The Humans: talk to real people again">
+<meta property="og:description" content="A community of verified real people. No bots, no AI posts, no ads. 10,000 founding seats.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jointhehumans.com">
+<meta name="theme-color" content="#F2EEE5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2EEE5'/%3E%3Ctext x='8' y='50' font-family='Georgia' font-weight='bold' font-size='48' fill='%231B1A17'%3Eh%3C/text%3E%3Ccircle cx='50' cy='46' r='6' fill='%23C8402A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EEE5; --card:#FBF9F4; --line:#E4DED2;
+  --ink:#1B1A17; --ink2:#3A372F; --muted:#5A554C;
+  --red:#C8402A; --pink:#E8A08F; --yellow:#F3D98B; --blue:#B9CBD6; --green:#C9D6B4;
+  --display:'Archivo Black',Impact,sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --hand:'Caveat','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased}
+/* faint paper grain, drawn with dots, no gradients */
+body{background-image:radial-gradient(rgba(27,26,23,.05) 1px,transparent 1px);background-size:5px 5px}
+img,svg{max-width:100%}
+a{color:var(--ink)}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+.hand{font-family:var(--hand);font-weight:700;color:var(--red)}
+.eyebrow{font-family:var(--mono);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-1px}
+h2{font-size:clamp(40px,5.4vw,68px);line-height:.98;letter-spacing:-2px}
+h3{font-size:24px;line-height:1.15;letter-spacing:-.3px}
+p{margin:0}
+.lead{font-size:23px;line-height:1.5;color:var(--ink2)}
+.sec{padding:104px 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:52px}
+.sec-head .lead{max-width:520px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .lead{color:#D9D3C7}
+.dark a{color:var(--paper)}
+.rule{border-top:2px solid var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:15px 24px;font-family:var(--mono);font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{background:var(--red);border-color:var(--ink);color:var(--paper);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.dark .btn:hover{background:var(--red);color:var(--paper);box-shadow:4px 4px 0 var(--paper)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;max-width:1200px;margin:0 auto}
+.logo{font-family:var(--display);font-size:24px;letter-spacing:-.8px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo i{font-style:normal;color:var(--red)}
+.logo small{font-family:var(--hand);font-size:20px;color:var(--muted);letter-spacing:0;margin-left:4px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:14px}
+.nav ul a{text-decoration:none}
+.nav .btn{min-height:44px;padding:10px 18px;font-size:14px;white-space:nowrap}
+@media (max-width:400px){.nav .btn{padding:10px 12px;font-size:13px}.logo{font-size:21px}}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding-top:76px;padding-bottom:88px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(58px,8.4vw,118px);line-height:.9;letter-spacing:-3.5px}
+.hero h1 .scribble{position:relative;white-space:nowrap}
+.hero h1 .scribble svg{position:absolute;left:-2%;bottom:-6px;width:104%;height:22px}
+.hero .note{display:inline-block;margin:22px 0 0 6px;font-size:30px;transform:rotate(-2deg)}
+.hero .lead{margin-top:20px;max-width:580px}
+.hero .no{margin-top:12px;font-style:italic;color:var(--muted);font-size:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+.cta-row .small{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+.stack{display:flex;flex-direction:column;align-items:center}
+.tag{width:340px;max-width:100%;background:var(--red);color:var(--paper);border:2px solid var(--ink);transform:rotate(-4deg);box-shadow:6px 6px 0 var(--ink);position:relative}
+.tag .hello{text-align:center;padding:14px 0 2px;font-family:var(--display);font-size:42px;letter-spacing:1px}
+.tag .my{text-align:center;padding-bottom:12px;font-family:var(--mono);font-size:14px}
+.tag .name{background:var(--card);color:var(--ink);margin:0 14px;padding:16px 12px 10px;text-align:center;font-family:var(--hand);font-size:52px;line-height:1;font-weight:700}
+.tag .foot{display:flex;justify-content:space-between;padding:12px 18px;font-family:var(--mono);font-size:12px}
+.tape{position:absolute;width:96px;height:26px;background:rgba(243,217,139,.85);border:1px solid rgba(27,26,23,.12);top:-14px;left:50%;transform:translateX(-50%) rotate(3deg)}
+.counter{margin-top:42px;width:310px;max-width:100%;background:var(--card);border:2px dashed var(--ink);padding:18px 20px;transform:rotate(2deg);font-family:var(--mono)}
+.counter .lbl{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;letter-spacing:.5px}
+.counter .dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
+.counter .big{font-family:var(--display);font-size:50px;letter-spacing:-1px;margin-top:2px;line-height:1.1}
+.bar{height:8px;background:var(--line);margin:8px 0 10px}
+.bar span{display:block;height:8px;background:var(--ink);min-width:3px}
+.counter .sub{font-size:12px;color:var(--muted)}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:15px;letter-spacing:1px;overflow:hidden;border-top:2px solid var(--ink)}
+.ticker .row{display:flex;gap:44px;padding:16px 0;white-space:nowrap;animation:roll 38s linear infinite;width:max-content}
+.ticker .row span b{color:var(--pink);font-weight:400}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .row{animation:none;flex-wrap:wrap;white-space:normal;width:auto;padding:16px 28px}html{scroll-behavior:auto}}
+
+/* letter */
+.letter-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start}
+@media (max-width:900px){.letter-wrap{grid-template-columns:1fr}}
+.letter{position:relative;background:var(--card);border:2px solid var(--ink);padding:52px 52px 44px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-.6deg);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 37px,rgba(185,203,214,.55) 37px 38px);background-position:0 30px}
+.letter p{font-size:22px;line-height:38px;color:var(--ink2)}
+.letter p+p{margin-top:19px}
+.letter .greet{font-family:var(--hand);font-size:34px;color:var(--ink);font-weight:700}
+.letter .sign{font-family:var(--hand);font-size:38px;color:var(--red);font-weight:700;margin-top:26px;line-height:1}
+.letter .sign small{display:block;font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:8px;font-weight:400}
+.letter .tape{left:22%}
+.letter .tape.r{left:auto;right:4%;transform:rotate(-6deg)}
+@media (max-width:600px){.letter{padding:40px 24px 32px}}
+.side-notes{display:flex;flex-direction:column;gap:22px}
+.side-notes .big-q{font-size:38px;line-height:1.2}
+.margin-note{font-family:var(--hand);font-size:28px;line-height:1.15;color:var(--red);transform:rotate(-3deg);display:flex;gap:10px;align-items:flex-start}
+
+/* who: name tags */
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 26px}
+.mini{border:2px solid var(--ink);background:var(--card);box-shadow:4px 4px 0 var(--ink)}
+.mini .top{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:8px 14px;color:var(--paper);display:flex;justify-content:space-between}
+.mini .who{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1.1;padding:16px 16px 6px;min-height:84px}
+.mini .why{font-size:17px;line-height:1.45;color:var(--ink2);padding:0 16px 18px}
+.mini:nth-child(6n+1){transform:rotate(-1.6deg)}.mini:nth-child(6n+1) .top{background:var(--red)}
+.mini:nth-child(6n+2){transform:rotate(1.2deg)}.mini:nth-child(6n+2) .top{background:var(--ink)}
+.mini:nth-child(6n+3){transform:rotate(-.6deg)}.mini:nth-child(6n+3) .top{background:#3C5A6B}
+.mini:nth-child(6n+4){transform:rotate(1.8deg)}.mini:nth-child(6n+4) .top{background:#5B6B3C}
+.mini:nth-child(6n+5){transform:rotate(-1.2deg)}.mini:nth-child(6n+5) .top{background:var(--ink)}
+.mini:nth-child(6n+6){transform:rotate(.8deg)}.mini:nth-child(6n+6) .top{background:var(--red)}
+.fine{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:30px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));border-top:2px solid var(--ink);border-left:2px solid var(--ink);background:var(--card)}
+.feat{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:32px 32px 36px;position:relative}
+.feat svg.ic{width:54px;height:54px;display:block;margin-bottom:18px}
+.feat .k{position:absolute;top:24px;right:26px;font-family:var(--mono);font-size:13px;color:var(--red)}
+.feat h3{margin-bottom:10px}
+.feat p{font-size:18.5px;line-height:1.5;color:var(--ink2)}
+.feat .when{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.5px;border:1.5px solid var(--ink);padding:3px 8px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;counter-reset:s}
+.step{padding:30px 28px 34px 0;border-top:2px solid var(--paper);position:relative}
+.step .n{font-family:var(--hand);font-size:72px;line-height:.8;color:var(--pink);font-weight:700}
+.step h3{margin:16px 0 10px;font-size:23px}
+.step p{font-size:18px;color:#D9D3C7;line-height:1.5}
+.step .mono{display:block;margin-top:14px;font-size:12px;color:var(--pink);letter-spacing:.5px}
+
+/* sessions */
+.sessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:30px}
+.session{border:2px solid var(--ink);padding:40px;position:relative}
+.session h3{font-size:44px;letter-spacing:-1.2px;line-height:1;margin:14px 0 14px}
+.session p{font-size:20px;color:var(--ink2)}
+.session.b{background:var(--ink);color:var(--paper)}
+.session.b p{color:#D9D3C7}
+.session.b .eyebrow{color:var(--pink)}
+.session ul{margin:22px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.stamp{position:absolute;top:-22px;right:24px;font-family:var(--hand);font-size:26px;font-weight:700;background:var(--yellow);color:var(--ink);padding:4px 14px;border:2px solid var(--ink);transform:rotate(4deg)}
+
+/* compare */
+.compare{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--ink);font-size:19px}
+.compare th,.compare td{padding:16px 20px;text-align:left;border-bottom:1.5px solid var(--line);vertical-align:top}
+.compare thead th{font-family:var(--mono);font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:600;border-bottom:2px solid var(--ink)}
+.compare thead th.us{background:var(--ink);color:var(--paper)}
+.compare td.us{background:#F6E9E4;font-weight:600}
+.compare td:first-child{font-family:var(--mono);font-size:14px;color:var(--muted);width:24%}
+.compare tr:last-child td{border-bottom:0}
+.table-scroll{overflow-x:auto}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 56px;counter-reset:r;margin:0;padding:0;list-style:none}
+.rules li{counter-increment:r;display:grid;grid-template-columns:56px 1fr;gap:6px 14px;padding:22px 0;border-top:1.5px solid var(--ink)}
+.rules li::before{content:counter(r);font-family:var(--hand);font-weight:700;font-size:52px;line-height:.8;color:var(--red);grid-row:span 2}
+.rules b{font-family:var(--display);font-weight:400;font-size:21px}
+.rules span{font-size:18px;color:var(--ink2)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+@media (max-width:1000px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.road{grid-template-columns:1fr}}
+.road>div{padding:28px 26px 30px 0;border-bottom:1.5px solid var(--ink)}
+.road .q{font-family:var(--mono);font-size:13px;color:var(--red)}
+.road h3{margin:10px 0 8px;font-size:22px}
+.road p{font-size:18px;color:var(--ink2)}
+.road .now{display:inline-block;font-family:var(--hand);font-size:22px;color:var(--red);font-weight:700;margin-left:8px;transform:rotate(-4deg)}
+.promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px 48px;margin-top:22px;font-size:20px;line-height:1.45}
+.promises p::before{content:"✓ ";color:var(--red);font-weight:700}
+
+/* seats */
+.seats{background:var(--red);color:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.seats .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center}
+@media (max-width:900px){.seats .in{grid-template-columns:1fr}}
+.seats .pts{margin-top:34px;display:flex;flex-direction:column;gap:16px;font-size:21px;line-height:1.45}
+.seats .pts b.n{font-family:var(--mono)}
+.ticket{background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:32px;position:relative;transform:rotate(1.2deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:var(--red);border:2px solid var(--ink);top:50%;margin-top:-15px}
+.ticket::before{left:-17px}.ticket::after{right:-17px}
+.ticket .t{font-family:var(--mono);font-size:13px;display:flex;justify-content:space-between}
+.ticket .price{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.ticket .price b{font-family:var(--display);font-weight:400;font-size:78px;letter-spacing:-2px;line-height:1}
+.ticket hr{border:0;border-top:2px dashed var(--ink);margin:22px 0 18px}
+.ticket ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:18px}
+.ticket ul li::before{content:"✓ ";color:var(--red);font-weight:700}
+.ticket .btn{width:100%;margin-top:26px}
+.ticket .tiny{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+@media (max-width:900px){.faq{grid-template-columns:1fr}}
+details{border-top:2px solid var(--ink)}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:22px 48px 22px 0;font-family:var(--display);font-size:21px;line-height:1.25;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-family:var(--mono);font-size:30px;color:var(--red)}
+details[open] summary::after{content:"–"}
+details .a{padding:0 0 26px;font-size:19px;color:var(--ink2);max-width:720px}
+details .a p+p{margin-top:12px}
+
+/* join */
+.join{text-align:center}
+.join h2{font-size:clamp(46px,6.4vw,88px);max-width:980px;margin:18px auto 0}
+.join .lead{max-width:640px;margin:24px auto 0}
+.join-cards{margin:60px auto 0;max-width:1060px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:30px;text-align:left}
+.jc{border:2px solid var(--ink);background:var(--card);padding:38px;box-shadow:8px 8px 0 var(--ink);position:relative}
+.jc h3{font-size:32px;letter-spacing:-1px;line-height:1.05;margin:12px 0 14px}
+.jc .eyebrow{color:var(--red);font-size:13px}
+.jc p.d{font-size:18px;color:var(--ink2)}
+.jc ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:18px}
+.jc ul li::before{content:"✓ ";color:var(--red);font-weight:700}
+form{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+label{font-family:var(--mono);font-size:13px;letter-spacing:.5px}
+input,select{font:inherit;font-size:19px;padding:13px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;width:100%;min-height:50px}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.f-row{grid-template-columns:1fr}}
+.f-row>div{display:flex;flex-direction:column;gap:6px}
+.consent{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.5}
+.form-msg{font-family:var(--hand);font-size:26px;color:var(--red);font-weight:700;min-height:1em}
+.hp{position:absolute;left:-9999px}
+.badge{width:150px;height:150px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;transform:rotate(-10deg);position:absolute;top:-34px;right:-20px;background:var(--card)}
+.badge>div{width:128px;height:128px;border-radius:50%;border:1.5px dashed var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.badge .s{font-family:var(--mono);font-size:10px;letter-spacing:2px}
+.badge b{font-family:var(--display);font-weight:400;font-size:18px;line-height:1}
+@media (max-width:700px){.badge{display:none}}
+
+/* footer */
+footer{border-top:2px solid var(--ink);background:var(--card)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding:56px 28px 40px;max-width:1200px;margin:0 auto}
+@media (max-width:800px){.foot{grid-template-columns:1fr 1fr}}
+.foot h4{font-family:var(--mono);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin:0 0 14px;font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:17px}
+.foot ul a{text-decoration:none}
+.foot .about{font-size:17px;color:var(--ink2);max-width:360px;margin-top:12px}
+.legal{border-top:1.5px solid var(--ink);max-width:1200px;margin:0 auto;padding:18px 28px 26px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="logo">the humans<i>.</i></a>
+    <ul>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#inside">Inside</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#seats">Seats</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#join" class="btn">Join the waitlist</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="wrap hero">
+  <div>
+    <p class="eyebrow">Founding members · Doors open 1 January 2027</p>
+    <h1 style="margin-top:20px">Talk to<br><span class="scribble">real people<svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 70 5, 140 19, 210 10 S 320 6, 356 13" fill="none" stroke="#C8402A" stroke-width="5" stroke-linecap="round"/></svg></span><br>again<span style="color:var(--red)">.</span></h1>
+    <span class="hand note">yes, actual people. we check.</span>
+    <p class="lead">Everyone is asking AI now. We're building a place where you ask a person instead: real people who talk, help, and back each other.</p>
+    <p class="no">No bots. No AI posts. No ads. Just humans.</p>
+    <div class="cta-row">
+      <a href="#join" class="btn">Join the waitlist (free)</a>
+      <a href="#seats" class="btn ghost">Founding seat: $99/year</a>
+    </div>
+  </div>
+
+  <div class="stack" aria-hidden="true">
+    <div class="tag">
+      <span class="tape"></span>
+      <div class="hello">HELLO</div>
+      <div class="my">my name is</div>
+      <div class="name">a real person</div>
+      <div class="foot"><span>VERIFIED HUMAN</span><span>SEAT #0001</span></div>
+    </div>
+    <div class="counter">
+      <div class="lbl"><span class="dot"></span>FOUNDING SEATS CLAIMED</div>
+      <div class="big" data-founders>0</div>
+      <div class="bar"><span data-bar style="width:0"></span></div>
+      <div class="sub" data-founders-sub>of 10,000. Seat #0001 is still open.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="No bots, no AI posts, no ads, no algorithm, no data selling. Only humans.">
+  <div class="row" aria-hidden="true">
+    <span>✕ NO BOTS</span><span>✕ NO AI POSTS</span><span>✕ NO ADS</span><span>✕ NO ALGORITHM</span><span>✕ NO DATA SELLING</span><span><b>✓ ONLY HUMANS</b></span>
+    <span>✕ NO BOTS</span><span>✕ NO AI POSTS</span><span>✕ NO ADS</span><span>✕ NO ALGORITHM</span><span>✕ NO DATA SELLING</span><span><b>✓ ONLY HUMANS</b></span>
+  </div>
+</div>
+
+<!-- WHY: LETTER -->
+<section id="why" class="sec">
+  <div class="wrap letter-wrap">
+    <div class="side-notes">
+      <p class="eyebrow">01 · Why we exist</p>
+      <p class="big-q">We ask machines for answers. We stopped asking each other.</p>
+      <div class="margin-note">
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 8 C 20 10, 32 20, 36 38 M36 38 L28 32 M36 38 L40 29" fill="none" stroke="#C8402A" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span>a short letter, written by a person, not a prompt</span>
+      </div>
+    </div>
+
+    <article class="letter">
+      <span class="tape"></span><span class="tape r"></span>
+      <p class="greet">Hi, human.</p>
+      <p>Lately I noticed something. When I had a question, I asked a chatbot. When I wanted feedback, I asked a chatbot. Half the replies I read online sounded like a chatbot too. I was talking more than ever and hearing from people less than ever.</p>
+      <p>So I'm building The Humans: a small, paid, invite-style community where every member is a verified real person. You can share an idea and get honest feedback, ask for help from someone who's been there, hear how people actually made it (and how they failed), and find work, partners and friends who show up.</p>
+      <p>It's capped at 10,000 founding members. That's small on purpose. It's enough to find your people and small enough to keep it honest. Founders shape the rules, vote on features, and keep their seat number for life.</p>
+      <p>If that sounds like something you've missed, come and be one of the first.</p>
+      <p class="sign">See you inside.<small>The founder, The Humans</small></p>
+    </article>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="sec rule" style="background:var(--card)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">02 · Who it's for</p>
+        <h2 style="margin-top:16px">Hello, my name is…</h2>
+      </div>
+      <p class="lead">Anyone who would rather hear from a person than a machine. A few of the people we're building it for:</p>
+    </div>
+    <div class="tags">
+      <div class="mini"><div class="top"><span>HELLO</span><span>I'M</span></div><p class="who">a first-time founder</p><p class="why">who wants honest feedback before spending their savings.</p></div>
+      <div class="mini"><div class="top"><span>HELLO</span><span>I'M</span></div><p class="who">new in a new city</p><p class="why">and would like a five-minute chat with someone kind.</p></div>
+      <div class="mini"><div class="top"><span>HELLO</span><span>I'M</span></div><p class="who">a freelancer</p><p class="why">looking for clients who've actually met me, not an algorithm.</p></div>
+      <div class="mini"><div class="top"><span>HELLO</span><span>I'M</span></div><p class="who">changing careers</p><p class="why">and want to ask someone who's already done it.</p></div>
+      <div class="mini"><div class="top"><span>HELLO</span><span>I'M</span></div><p class="who">a student</p><p class="why">who wants mentors with scars, not polished highlight reels.</p></div>
+      <div class="mini"><div class="top"><span>HELLO</span><span>I'M</span></div><p class="who">tired of the feed</p><p class="why">and want an online place that feels like a good café.</p></div>
+    </div>
+    <p class="fine">These are examples of who we're building for. They aren't member reviews: we'll only show real ones once real members join.</p>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section id="inside" class="sec rule">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">03 · What's inside</p>
+        <h2 style="margin-top:16px">Built for talking,<br>not scrolling.</h2>
+      </div>
+      <p class="lead">Six simple things, done properly. Each one says when it arrives, so you know exactly what you're joining.</p>
+    </div>
+    <div class="grid">
+      <div class="feat"><span class="k">A.</span>
+        <svg class="ic" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="21" r="10"/><path d="M9 48c2-10 10-15 18-15s16 5 18 15"/><path d="M38 9l4 4 8-9" stroke="#C8402A"/></svg>
+        <h3>Verified humans</h3><p>Everyone joins with a 10-second video selfie, checked by a person. Every profile has a real face and a real name behind it.</p><span class="when">FROM BETA · Q2 2027</span></div>
+      <div class="feat"><span class="k">B.</span>
+        <svg class="ic" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h8l4 10-5 3c2 5 6 9 11 11l3-5 10 4v8c0 2-2 4-4 4C22 43 11 32 10 12c0-2 2-4 4-4z"/><path d="M34 6c6 1 11 6 12 12M33 13c3 1 5 3 6 6" stroke="#C8402A"/></svg>
+        <h3>Talk Now</h3><p>One tap puts you on a 5-minute voice call with another member, like bumping into someone at a café. You can leave any call, any time.</p><span class="when">Q3 2027</span></div>
+      <div class="feat"><span class="k">C.</span>
+        <svg class="ic" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h38v26H24l-10 8v-8H8z"/><path d="M22 19c0-3 2-5 5-5s5 2 5 5c0 4-5 4-5 8" stroke="#C8402A"/><circle cx="27" cy="31" r=".8" fill="#C8402A" stroke="#C8402A"/></svg>
+        <h3>Ask a Human</h3><p>Post a question, idea or problem. Real people reply in writing or with a voice note. You'll never get a copy-pasted AI answer.</p><span class="when">Q3 2027</span></div>
+      <div class="feat"><span class="k">D.</span>
+        <svg class="ic" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="11" width="40" height="28"/><path d="M19 47h16M27 39v8"/><path d="M23 19l10 6-10 6z" stroke="#C8402A"/></svg>
+        <h3>Live sessions</h3><p>Weekly talks, classes and seminars with people who made it, and people who didn't. Recordings are saved for members.</p><span class="when">Q3 2027</span></div>
+      <div class="feat"><span class="k">E.</span>
+        <svg class="ic" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28l9-9 8 4 8-4 9 3 8 8"/><path d="M15 19l-8 13 6 6M40 22l7 12-6 6"/><path d="M19 34l5 5c1 1 3 1 4 0l9-9" stroke="#C8402A"/></svg>
+        <h3>Help Exchange</h3><p>List what you can offer and what you need. Find work, clients and partners among people you've actually talked to.</p><span class="when">Q4 2027</span></div>
+      <div class="feat"><span class="k">F.</span>
+        <svg class="ic" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="34" height="42"/><path d="M17 16h20M17 24h20M17 32h12"/><path d="M33 38l3 3 6-7" stroke="#C8402A"/></svg>
+        <h3>A calm feed, DMs &amp; groups</h3><p>Newest posts first, with no algorithm deciding what you see. Message people directly and join small groups around what you care about.</p><span class="when">FROM BETA · Q2 2027</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="sec dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" style="color:var(--pink)">04 · How it works</p>
+        <h2 style="margin-top:16px">Four steps.<br>No tricks.</h2>
+      </div>
+      <p class="lead">Join the waitlist for free today. Nobody is charged before 1 January 2027.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Join the waitlist</h3><p>Leave your email. It's free, and you'll hear from us before seats open.</p><span class="mono">TAKES 20 SECONDS</span></div>
+      <div class="step"><span class="n">2</span><h3>Claim a founding seat</h3><p>From 1 January, pay $99 for your first year. Seats are numbered in the order people join.</p><span class="mono">FROM 1 JAN 2027</span></div>
+      <div class="step"><span class="n">3</span><h3>Prove you're human</h3><p>Record a 10-second video selfie. A person on our team checks it. No ID scans, no face-scanning AI.</p><span class="mono">WHEN BETA OPENS</span></div>
+      <div class="step"><span class="n">4</span><h3>Meet people</h3><p>Post, message, join groups, take a Talk Now call, and help shape what we build next.</p><span class="mono">Q2 2027 ONWARDS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">05 · Every week</p>
+        <h2 style="margin-top:16px">The success stories,<br>and the other ones.</h2>
+      </div>
+      <p class="lead">Most of the internet only shows the wins. We give the failures equal time, because that's where the useful lessons are.</p>
+    </div>
+    <div class="sessions">
+      <div class="session">
+        <p class="eyebrow">Weekly live session</p>
+        <h3>How I made it.</h3>
+        <p>Founders, builders and professionals share the real path, including the boring parts, the luck and the numbers.</p>
+        <ul><li>→ Live Q&amp;A with members</li><li>→ Recording saved for members</li></ul>
+      </div>
+      <div class="session b">
+        <span class="stamp">our favourite</span>
+        <p class="eyebrow">Weekly live session</p>
+        <h3>How I failed.</h3>
+        <p>What went wrong, what it cost, and what they'd do differently. The lessons nobody posts online.</p>
+        <ul><li>→ No judgement, no hot takes</li><li>→ Recording saved for members</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec rule" style="background:var(--card)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">06 · The difference</p>
+        <h2 style="margin-top:16px">Why pay for this?</h2>
+      </div>
+      <p class="lead">Free apps make money from your attention and your data. We'd rather make it from a fair, simple membership.</p>
+    </div>
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">Typical social app</th><th scope="col" class="us">The Humans</th></tr></thead>
+      <tbody>
+        <tr><td>Who's there</td><td>Anyone, including bots and fake accounts</td><td class="us">Verified humans only</td></tr>
+        <tr><td>Posts</td><td>More and more of them AI-written</td><td class="us">Human-written. AI posts get removed.</td></tr>
+        <tr><td>Your feed</td><td>Chosen by an algorithm to keep you scrolling</td><td class="us">Newest first. You choose who you follow.</td></tr>
+        <tr><td>Business model</td><td>Ads and selling data about you</td><td class="us">Membership. No ads, no data selling.</td></tr>
+        <tr><td>Size</td><td>Billions of strangers</td><td class="us">Capped, so people get to know each other</td></tr>
+        <tr><td>Your voice</td><td>None</td><td class="us">Founders vote on rules and features</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOUSE RULES -->
+<section class="sec rule">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">07 · House rules</p>
+        <h2 style="margin-top:16px">Be a good human.</h2>
+      </div>
+      <p class="lead">Short rules everyone agrees to. Founding members will help us refine them in Q1 2027.</p>
+    </div>
+    <ol class="rules">
+      <li><b>One real person, one account.</b><span>No bots, no brand accounts, no second profiles.</span></li>
+      <li><b>Write it yourself.</b><span>Using AI to fix a typo is fine. Posting AI-written replies or answers is not.</span></li>
+      <li><b>Be kind, be honest.</b><span>Disagree with ideas, never attack people. Honest feedback, delivered with care.</span></li>
+      <li><b>No spam, no hard selling.</b><span>Offer help in the Help Exchange. Don't flood feeds or DMs with pitches.</span></li>
+      <li><b>Respect privacy.</b><span>What's shared inside stays inside. No screenshots of people's posts without permission.</span></li>
+      <li><b>Look out for each other.</b><span>Report anything that feels wrong. Real people on our team read every report.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="sec rule" style="background:var(--card)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">08 · The plan</p>
+        <h2 style="margin-top:16px">The most human place<br>on the internet.</h2>
+      </div>
+      <p class="lead">As AI writes more of the internet, talking to a real person becomes rare. Here's how we get there, in the open.</p>
+    </div>
+    <div class="road">
+      <div><span class="q">DEC 2026</span><span class="now">← we're here</span><h3>Waitlist</h3><p>The waitlist opens and we personally invite the first few hundred people.</p></div>
+      <div><span class="q">Q1 2027</span><h3>Founders gather</h3><p>Founding seats open on 1 January. Founders shape the rules and vote on features.</p></div>
+      <div><span class="q">Q2 2027</span><h3>Platform beta</h3><p>Verified profiles, the feed, messages and groups. Founders get in first.</p></div>
+      <div><span class="q">Q3 2027</span><h3>Talk &amp; learn</h3><p>Talk Now, Ask a Human, and the weekly success and failure sessions.</p></div>
+      <div><span class="q">Q4 2027</span><h3>Doors close</h3><p>Help Exchange opens. At 10,000 members, new people join from the waitlist.</p></div>
+    </div>
+    <p class="eyebrow" style="margin-top:60px;color:var(--red)">Our promises</p>
+    <div class="promises">
+      <p>Every member is a verified human.</p>
+      <p>No AI-written posts, ever.</p>
+      <p>No ads. We never sell your data.</p>
+      <p>We stay small on purpose, with capped seats.</p>
+      <p>Members vote on what we build next.</p>
+      <p>We share our progress openly, every month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEATS -->
+<section id="seats" class="seats sec">
+  <div class="wrap in">
+    <div>
+      <p class="eyebrow">09 · How seats work</p>
+      <h2 style="margin-top:16px">10,000 founders.<br>Then the doors close.</h2>
+      <div class="pts">
+        <p><b class="n">1 →</b> The first 10,000 members pay <strong>$99 for their first year</strong> and get a numbered seat (#0001 to #10000) and a Founding Member badge for life.</p>
+        <p><b class="n">2 →</b> After 10,000, the price goes up and founding status is gone for good.</p>
+        <p><b class="n">3 →</b> When the community is full, new people join a waitlist and get seats as they open up.</p>
+        <p><b class="n">4 →</b> Changed your mind? Ask within 30 days of launch for a full refund.</p>
+      </div>
+    </div>
+    <div class="ticket">
+      <div class="t"><span>ADMIT ONE HUMAN</span><span>2027</span></div>
+      <div style="margin-top:18px;font-family:var(--display);font-size:32px;line-height:1">Founding<br>Member</div>
+      <div class="price"><b>$99</b><span class="mono" style="font-size:15px">/ first year</span></div>
+      <hr>
+      <ul>
+        <li>Full platform access from beta</li>
+        <li>Every live session and recording</li>
+        <li>Numbered seat and badge, for life</li>
+        <li>Your name on the Founders Wall</li>
+        <li>A vote on what we build first</li>
+      </ul>
+      <a href="#join" class="btn">Save my spot</a>
+      <p class="tiny">Seats open 1 Jan 2027 · 30-day refund</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec">
+  <div class="wrap faq">
+    <div>
+      <p class="eyebrow">10 · Questions</p>
+      <h2 style="margin-top:16px">Asked by humans.</h2>
+      <p class="lead" style="margin-top:20px">Can't find your answer? Email <a href="mailto:hello@jointhehumans.com" data-email>hello@jointhehumans.com</a> and a person will reply.</p>
+    </div>
+    <div>
+      <details><summary>Is this live yet?</summary><div class="a"><p>Not yet. The waitlist is open now. Founding seats open on 1 January 2027, and the platform beta (profiles, feed, messages, groups) follows in Q2 2027. Founders get in first. The roadmap above shows when each feature arrives.</p></div></details>
+      <details><summary>What exactly do I get for $99?</summary><div class="a"><p>One year of full access, counted from when the platform opens to you (not from the day you pay). On top of that you get a numbered Founding seat and badge that are yours for life, your name on the Founders Wall, and a vote on what we build first.</p></div></details>
+      <details><summary>What happens after the first year?</summary><div class="a"><p>You can renew. We'll tell founders the renewal price well before their year ends, and founders will always keep their badge and seat number. You won't be charged automatically without being told first.</p></div></details>
+      <details><summary>How do you check that I'm a real human?</summary><div class="a"><p>When you join the platform, you record a 10-second video selfie saying a short phrase we give you. A person on our team checks it. We don't scan ID documents and we don't use face-recognition AI.</p><p>Your video is only used to confirm you're real. It's never posted publicly or shared with anyone.</p></div></details>
+      <details><summary>Do you use AI at all?</summary><div class="a"><p>Members don't post AI-written content, and AI-written posts are removed. Behind the scenes we may use ordinary software tools (like spam filters) to keep the place safe, but every post, answer and conversation inside comes from a person.</p></div></details>
+      <details><summary>How do I pay? Is it safe?</summary><div class="a"><p>For now we take payments through Buy Me a Coffee, which handles your card securely. We never see or store your card details. After you pay, we email your seat number and badge within 24 hours.</p></div></details>
+      <details><summary>Can I get a refund?</summary><div class="a"><p>Yes. If it's not for you, email us within 30 days of the platform opening to you and we'll refund you in full. No forms, no arguments.</p></div></details>
+      <details><summary>Is this an investment? Will I earn money from it?</summary><div class="a"><p>No. A founding seat is a membership, not an investment. It doesn't come with shares, profit sharing or any financial return, and we never pay members out of other members' fees. You're paying for a better place to talk to people.</p></div></details>
+      <details><summary>Who can join? Is it only in one country?</summary><div class="a"><p>Anyone 18 or older, anywhere in the world. The community starts in English, and we'll add more languages as members ask for them.</p></div></details>
+      <details><summary>Do you organise meetups?</summary><div class="a"><p>No. We don't run in-person events. Members are free to meet each other on their own, and the house rules apply to how people treat each other.</p></div></details>
+      <details><summary>What do you do with my data?</summary><div class="a"><p>We collect only what we need to run the community: your email, your profile, and what you choose to post. No ads, no tracking pixels, no selling data. You can delete your account and your data at any time.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="sec rule join">
+  <div class="wrap">
+    <p class="eyebrow" data-next-seat>Seat #0001 is waiting</p>
+    <h2>Be one of the first<br>10,000 humans<span style="color:var(--red)">.</span></h2>
+    <p class="lead">Someday people will say they wish they'd been there at the start. You can be one of the people who were.</p>
+
+    <div class="join-cards">
+      <div class="jc">
+        <p class="eyebrow">Free · Start here</p>
+        <h3>Join the waitlist.</h3>
+        <p class="d">Be first to hear when founding seats open on 1 January 2027. No spam: a few honest emails from a human.</p>
+        <form id="waitlist" novalidate>
+          <div class="f-row">
+            <div><label for="wl-name">First name</label><input id="wl-name" name="name" autocomplete="given-name" placeholder="Your first name"></div>
+            <div><label for="wl-country">Country</label><input id="wl-country" name="country" autocomplete="country-name" placeholder="Where you live"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px"><label for="wl-email">Email</label><input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn">Save my spot</button>
+          <p class="consent">We'll only email you about The Humans. Unsubscribe any time.</p>
+          <p class="consent" data-wl-count hidden></p>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="jc">
+        <div class="badge" aria-hidden="true"><div><span class="s">★ 2027 ★</span><b>FOUNDING<br>HUMAN</b><span class="s" data-badge-no>#0001</span></div></div>
+        <p class="eyebrow">$99 · Back us early</p>
+        <h3>Become a Founding Human.</h3>
+        <p class="d">Want to support us before launch? Back us now and your seat is locked in.</p>
+        <ul>
+          <li>Your numbered Founding badge, for life</li>
+          <li>One year of full access from launch</li>
+          <li>Your name on the Founders Wall</li>
+          <li>A vote on what we build first</li>
+          <li>Full refund within 30 days of launch</li>
+        </ul>
+        <div class="cta-row" style="margin-top:26px">
+          <a href="https://buymeacoffee.com" class="btn" data-bmc target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>
+            Back us on Buy Me a Coffee</a>
+        </div>
+        <p class="consent" style="margin-top:14px">Secure card payment by Buy Me a Coffee. We email your seat number within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a href="#top" class="logo">the humans<i>.</i></a>
+      <p class="about">A capped, paid community of verified real people. No bots, no AI posts, no ads. Made by humans, for humans.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="#why">Why</a></li><li><a href="#inside">What's inside</a></li><li><a href="#how">How it works</a></li><li><a href="#seats">Seats</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="mailto:hello@jointhehumans.com" data-email>Email us</a></li><li><a href="#join">Waitlist</a></li></ul></div>
+    <div><h4>Plain words</h4><ul><li><a href="#faq">Privacy</a></li><li><a href="#faq">Refunds</a></li><li><a href="#faq">Not an investment</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 The Humans · jointhehumans.com</span><span>Founding membership is not an investment and carries no financial return.</span></div>
+</footer>
+
+<script>
+/* ============ EDIT THESE ============ */
+const CONFIG = {
+  foundersJoined: 0,                       // update from your Buy Me a Coffee supporter count
+  totalSeats: 10000,
+  buyMeACoffeeUrl: "https://buymeacoffee.com", // replace with your page link
+  contactEmail: "hello@jointhehumans.com",
+  waitlistEndpoint: "/api/waitlist"        // saves sign-ups (see DEPLOY.md). Empty = opens an email instead.
+};
+/* ==================================== */
+
+const pad = n => String(n).padStart(4, "0");
+const joined = Math.max(0, Math.min(CONFIG.foundersJoined, CONFIG.totalSeats));
+const next = pad(Math.min(joined + 1, CONFIG.totalSeats));
+document.querySelectorAll("[data-founders]").forEach(el => el.textContent = joined.toLocaleString("en-US"));
+document.querySelectorAll("[data-bar]").forEach(el => el.style.width = (joined / CONFIG.totalSeats * 100) + "%");
+document.querySelectorAll("[data-founders-sub]").forEach(el => el.textContent = `of ${CONFIG.totalSeats.toLocaleString("en-US")}. Seat #${next} is still open.`);
+document.querySelectorAll("[data-next-seat]").forEach(el => el.textContent = `Seat #${next} is waiting`);
+document.querySelectorAll("[data-badge-no]").forEach(el => el.textContent = "#" + next);
+document.querySelectorAll("[data-bmc]").forEach(el => el.href = CONFIG.buyMeACoffeeUrl);
+document.querySelectorAll("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.contactEmail; if (el.textContent.includes("@")) el.textContent = CONFIG.contactEmail; });
+
+const form = document.getElementById("waitlist");
+const msg = form.querySelector(".form-msg");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  if (data.website) return; // bot trap
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "")) { msg.textContent = "That email doesn't look right. Try again?"; form.email.focus(); return; }
+  delete data.website;
+  // No endpoint, or the page is opened as a local file: fall back to email.
+  if (!CONFIG.waitlistEndpoint || location.protocol === "file:") {
+    const body = `Please add me to the waitlist.%0D%0AName: ${encodeURIComponent(data.name||"")}%0D%0ACountry: ${encodeURIComponent(data.country||"")}%0D%0AEmail: ${encodeURIComponent(data.email)}`;
+    location.href = `mailto:${CONFIG.contactEmail}?subject=Waitlist&body=${body}`;
+    msg.textContent = "Your email app should open. Hit send and you're on the list.";
+    return;
+  }
+  const btn = form.querySelector("button"); btn.disabled = true; msg.textContent = "Saving…";
+  try {
+    const r = await fetch(CONFIG.waitlistEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ ...data, website: form.website.value }) });
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok || !out.ok) throw new Error(out.error || "");
+    form.reset();
+    msg.textContent = out.already ? "You're already on the list. See you soon, human." : "You're on the list. Welcome, human.";
+    if (out.count) showCount(out.count);
+  } catch (err) { msg.textContent = err.message || "Something went wrong. Please try again in a minute."; }
+  btn.disabled = false;
+});
+
+// Real waitlist count (only shown once it's worth showing).
+function showCount(n) {
+  if (n < 10) return;
+  const el = document.querySelector("[data-wl-count]");
+  el.textContent = `${n.toLocaleString("en-US")} humans are already on the waitlist.`;
+  el.hidden = false;
+}
+if (CONFIG.waitlistEndpoint && location.protocol !== "file:") {
+  fetch(CONFIG.waitlistEndpoint).then(r => r.json()).then(d => showCount(d.count || 0)).catch(() => {});
+}
+</script>
+</body>
+</html>
