@@ -15,6 +15,20 @@ About 15 minutes. You need a free GitHub account and a free Vercel account.
 1. In your Vercel project, open the **Storage** tab → **Create Database** → choose **Upstash for Redis** (free plan).
 2. Connect it to this project. Vercel adds the keys (`KV_REST_API_URL`, `KV_REST_API_TOKEN`) for you.
 
+## 3b. Get every sign-up by email (free)
+1. Sign up at **resend.com** using the Gmail address you want sign-ups sent to.
+2. In Resend, go to **API Keys → Create API key** (permission: *Sending access*) and copy it (starts with `re_`).
+3. In Vercel, go to **Settings → Environment Variables** and add:
+   - `RESEND_API_KEY` = the key you copied
+   - `WAITLIST_NOTIFY_EMAIL` = your Gmail address (must be the same email you signed up to Resend with)
+4. Redeploy. Every new sign-up now lands in your inbox with their name, email and country. Hit **Reply** to write to them directly.
+
+Your email is only stored in Vercel's private settings, never in the code, so it stays off your public GitHub repo and away from spam bots.
+Emails come from `onboarding@resend.dev` at first. Check your Spam folder the first time and mark it "Not spam".
+Once `jointhehumans.com` is set up, you can verify it in Resend and add `WAITLIST_FROM_EMAIL` = `The Humans <hello@jointhehumans.com>`.
+
+The database (step 3) is still worth adding: it blocks duplicates and spam floods, and lets you download everyone as a spreadsheet. If you skip it, sign-ups still reach your email.
+
 ## 4. Add your private export password
 1. In the project, go to **Settings → Environment Variables**.
 2. Add `ADMIN_TOKEN` with a long random value (at least 16 characters, like a strong password). Keep it secret.
@@ -41,12 +55,6 @@ You can sign up as an individual. No company needed.
    - Optional: `LEMONSQUEEZY_VARIANT_ID` = your product's variant ID, so other products you sell later aren't counted.
    - To try it with Lemon Squeezy's **test mode**, add `LEMONSQUEEZY_COUNT_TEST_ORDERS` = `true`. Remove it before launch.
      Test orders stay in the database, so clear them before launch (ask Claude, or delete the `founders:*` keys in the Upstash console).
-
-7. Turn on the live seat meter: in Vercel add `FOUNDING_BATCH_SIZE` (for example `300`) and redeploy.
-   This is the size of **Founding Batch 1**. Visitors never see this number. They only see how full the batch is
-   ("Seats are open", "Filling up: 60% claimed", "Almost full: only a few seats left", "Batch 1 is full").
-   It's driven by real paid orders, so the urgency is always true. When Batch 1 sells out, the buttons switch to the waitlist.
-   To open a second batch, raise the number (for example to `600`) and the page shows seats as open again.
 
 Each paid order gets the next seat number (#0001, #0002, …). Refunds are marked in the list, and their seat number is not reused.
 The page never shows how many people have paid. Only you can see that, in the export below.
