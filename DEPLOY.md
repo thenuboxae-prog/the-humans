@@ -5,7 +5,7 @@ Everything runs on your Hostinger Business/Cloud plan:
 - **Node.js web app:** the site, built from this GitHub repo (`server.js`).
 - **MySQL database:** waitlist, founders and seat numbers. Tables are created automatically.
 - **Email account** (`hello@jointhehumans.com`): sends waitlist welcomes, alerts to you, and founders' certificates.
-- **Lemon Squeezy:** takes payments and tells the site when someone pays.
+- **PayPal:** takes payments (PayPal or card) and tells the site about refunds.
 
 ## 1. Email account
 hPanel → **Emails** → choose `jointhehumans.com` → **Create email account** → `hello@jointhehumans.com`, with a strong password.
@@ -60,21 +60,43 @@ These values stay private on Hostinger. They're never in the code, which is publ
 3. Download the waitlist: `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN`
 4. If something fails, check the app's **deployment / runtime logs** in hPanel.
 
-## 6. Payments (Lemon Squeezy)
-1. Create your store and a **$99** product "Founding Member: The Humans". Under *Confirmation modal*, set the button link to `https://jointhehumans.com/?welcome=1`.
-2. **Share** → copy the checkout link → put it in `checkoutUrl` in the `CONFIG` block at the bottom of `landing/index.html` (or send it to Claude).
-3. **Settings → Webhooks → +**
-   - URL: `https://jointhehumans.com/api/lemonsqueezy-webhook`
-   - Signing secret: a long random password. Add it as `LEMONSQUEEZY_WEBHOOK_SECRET` and redeploy.
-   - Events: `order_created`, `order_refunded`
-4. Optional: `LEMONSQUEEZY_VARIANT_ID` (count only this product), and `LEMONSQUEEZY_COUNT_TEST_ORDERS` = `true` while testing in test mode. Remove it before launch, and delete test rows from the `founders` table (hPanel → phpMyAdmin).
+## 6. Payments (PayPal)
+You need a **PayPal Business account**. It's free, and you can open it as an individual (sole proprietor): no company needed. If you have a personal account, you can upgrade it in PayPal's settings.
+
+1. Log in at **developer.paypal.com** with that PayPal account → **Apps & Credentials**.
+2. **Test first (Sandbox):** at the top, switch to **Sandbox** → **Create App** (name: The Humans, type: Merchant) → copy the **Client ID** and **Secret**. In hPanel, add:
+
+   | Name | Value |
+   |---|---|
+   | `PAYPAL_ENV` | `sandbox` |
+   | `PAYPAL_CLIENT_ID` | the Client ID |
+   | `PAYPAL_CLIENT_SECRET` | the Secret |
+
+   Redeploy. The page now shows **PayPal** and **Debit or Credit Card** buttons. Pay with a sandbox test buyer (developer.paypal.com → **Testing Tools → Sandbox Accounts**, use the *Personal* one) and check you get the welcome email and certificate.
+3. **Webhook** (for refunds, chargebacks, and as a backup if a buyer closes the page right after paying): in your app → **Webhooks → Add Webhook**
+   - URL: `https://jointhehumans.com/api/paypal-webhook`
+   - Events: `Payment capture completed`, `Payment capture refunded`, `Payment capture reversed`
+   - Save, copy the **Webhook ID**, add it in hPanel as `PAYPAL_WEBHOOK_ID`, then redeploy.
+4. **Go live:** switch to **Live** at the top of developer.paypal.com → create the app again → set `PAYPAL_ENV` = `live` and paste the **live** Client ID and Secret → add the webhook again in Live and update `PAYPAL_WEBHOOK_ID` → redeploy.
+5. **Clear your test seats** so real founders start at No. 0001: hPanel → Databases → phpMyAdmin → your database → SQL tab:
+   ```sql
+   DELETE FROM founders; ALTER TABLE founders AUTO_INCREMENT = 1;
+   ```
+
+Notes:
+- The price is set on the server ($99, or `PRICE_USD` if you set it), so nobody can change it in the browser.
+- PayPal charges a fee on each payment, higher for international ones. See PayPal's fees page for your country.
+- PayPal doesn't handle sales tax or VAT for you (Lemon Squeezy did). Check what applies to you.
+- Card payments without a PayPal account aren't offered in every country. Where they're not, buyers pay with PayPal.
+- Refund from your PayPal account (Activity → the payment → Refund). A **full** refund deactivates the certificate automatically. A partial refund keeps the seat.
+- Lemon Squeezy still works if you ever set it up (`LEMONSQUEEZY_WEBHOOK_SECRET`), but the page now uses PayPal.
 
 When someone pays:
 - They get the next seat number (#0001, #0002, …) and a unique **Founder ID** like `TH-0001-K7QM-3XRP`.
 - They're emailed **"Welcome, Founding Human No. 0001"**, with their badge and a link to their personal certificate page. From there they can print it, save it as a PDF, or download the badge as PNG or SVG.
 - The Founder ID is printed on their certificate and badge, with a QR code. Anyone can check a badge is real at **jointhehumans.com/verify**. A made-up or copied ID fails, and refunded seats stop passing.
 - You get a **"New Founding Human"** email.
-- If an email fails to send, the next retry from Lemon Squeezy sends it.
+- If an email fails to send, PayPal's webhook retries and sends it later.
 - A refund deactivates their certificate.
 
 Download founders: `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN&list=founders`

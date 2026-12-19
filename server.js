@@ -17,6 +17,10 @@ const routes = {
   "/certificate": () => import("./landing/api/certificate.js"),
   "/badge.svg": () => import("./landing/api/badge.js"),
   "/verify": () => import("./landing/api/verify.js"),
+  "/api/paypal/config": () => import("./landing/api/paypal-config.js"),
+  "/api/paypal/create-order": () => import("./landing/api/paypal-create.js"),
+  "/api/paypal/capture-order": () => import("./landing/api/paypal-capture.js"),
+  "/api/paypal-webhook": () => import("./landing/api/paypal-webhook.js"),
 };
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml",

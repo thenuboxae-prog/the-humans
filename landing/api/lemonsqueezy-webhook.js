@@ -3,9 +3,8 @@
 // Env: LEMONSQUEEZY_WEBHOOK_SECRET (required), LEMONSQUEEZY_VARIANT_ID (optional),
 //      LEMONSQUEEZY_COUNT_TEST_ORDERS="true" (optional, for test mode)
 import crypto from "node:crypto";
-import { db, dbConfigured, ensureFounderId } from "../lib/db.js";
-import { mailConfigured, sendMail } from "../lib/mail.js";
-import { founderEmail, founderAlert } from "../lib/templates.js";
+import { db, dbConfigured } from "../lib/db.js";
+import { recordFounder, emailFounder, markRefunded } from "../lib/founders.js";
 
 function validSignature(raw, signature, secret) {
   if (!signature || !secret) return false;
@@ -36,33 +35,18 @@ export async function POST(request) {
   const p = await db();
 
   if (event === "order_refunded") {
-    const [res] = await p.query("UPDATE founders SET status = 'refunded', refunded_at = UTC_TIMESTAMP() WHERE order_id = ?", [id]);
-    return reply(res.affectedRows ? "Refund recorded" : "Unknown order");
+    return reply((await markRefunded(p, "order_id", id)) ? "Refund recorded" : "Unknown order");
   }
   if (event !== "order_created" || a.status !== "paid") return reply("Ignored");
 
-  // Look up first: a repeated webhook must never use up a seat number.
-  const [[existing]] = await p.query("SELECT seat FROM founders WHERE order_id = ?", [id]);
-  if (!existing) await p.query(
-    `INSERT INTO founders (order_id, order_number, email, name, total, currency, test, cert_token, paid_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, UTC_TIMESTAMP()))`,
-    [id, String(a.order_number ?? "").slice(0, 32), String(a.user_email ?? "").slice(0, 254), String(a.user_name ?? "").slice(0, 120),
-     String(a.total_formatted ?? a.total ?? "").slice(0, 32), String(a.currency ?? "").slice(0, 8), isTest ? 1 : 0,
-     crypto.randomBytes(16).toString("hex"), a.created_at ? new Date(a.created_at).toISOString().slice(0, 19).replace("T", " ") : null]
-  ).catch((err) => { if (err.code !== "ER_DUP_ENTRY") throw err; }); // two retries at the same moment
-  const [[f]] = await p.query("SELECT * FROM founders WHERE order_id = ?", [id]);
-  await ensureFounderId(p, f); // unique, checkable ID printed on the certificate and badge
-
+  const { f } = await recordFounder(p, {
+    orderId: id, orderNumber: a.order_number, email: a.user_email, name: a.user_name,
+    total: a.total_formatted ?? a.total, currency: a.currency, test: isTest, paidAt: a.created_at,
+  });
   // Email the certificate once. Lemon Squeezy retries if we fail, so a later retry sends it.
-  if (f.status === "paid" && !f.email_sent_at && f.email && mailConfigured()) {
-    try {
-      await sendMail({ to: f.email, ...founderEmail(f) });
-      await p.query("UPDATE founders SET email_sent_at = UTC_TIMESTAMP() WHERE seat = ?", [f.seat]);
-    } catch (err) {
-      console.error("founder email failed", err);
-      return reply(`Seat ${f.seat} recorded, email failed`, 500);
-    }
-    if (process.env.NOTIFY_EMAIL) sendMail({ to: process.env.NOTIFY_EMAIL, replyTo: f.email, ...founderAlert(f) }).catch((e) => console.error("founder alert failed", e));
+  try { await emailFounder(p, f); } catch (err) {
+    console.error("founder email failed", err);
+    return reply(`Seat ${f.seat} recorded, email failed`, 500);
   }
   return reply(`Seat ${f.seat} recorded`);
 }
