@@ -33,7 +33,7 @@ You can sign up as an individual. No company needed.
 2. **Products → New product**: name it "Founding Member: The Humans", price **$99**, single payment. Under *Confirmation modal*, set the button link to `https://YOUR-SITE/?welcome=1`.
 3. Open the product, click **Share**, and copy the checkout link (it looks like `https://thehumans.lemonsqueezy.com/buy/...`).
 4. In `landing/index.html`, paste it into `checkoutUrl` in the `CONFIG` block. The "Claim my founding seat" button now opens the checkout on top of your page.
-5. Make the counter update itself: **Settings → Webhooks → +**
+5. Give each founder a seat number automatically: **Settings → Webhooks → +**
    - URL: `https://YOUR-SITE/api/lemonsqueezy-webhook`
    - Signing secret: type a long random password
    - Events: tick `order_created` and `order_refunded`
@@ -42,7 +42,8 @@ You can sign up as an individual. No company needed.
    - To try it with Lemon Squeezy's **test mode**, add `LEMONSQUEEZY_COUNT_TEST_ORDERS` = `true`. Remove it before launch.
      Test orders stay in the database, so clear them before launch (ask Claude, or delete the `founders:*` keys in the Upstash console).
 
-Each paid order gets the next seat number (#0001, #0002, …). Refunds take the person off the counter but their seat number is not reused.
+Each paid order gets the next seat number (#0001, #0002, …). Refunds are marked in the list, and their seat number is not reused.
+The page never shows how many people have paid. Only you can see that, in the export below.
 Download your founders with seat numbers and emails:
 `https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN&list=founders`
 
@@ -53,7 +54,6 @@ Download your founders with seat numbers and emails:
 ## Updating the page
 Edit the `CONFIG` block at the bottom of `landing/index.html`:
 - `checkoutUrl`: your Lemon Squeezy checkout link (empty = the button points to the waitlist).
-- `foundersJoined`: a fallback number only. The live count comes from paid orders automatically.
 - `contactEmail`: the email people can write to.
 Upload the changed file to GitHub and Vercel redeploys automatically.
 
