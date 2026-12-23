@@ -242,13 +242,45 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .f-row>div{display:flex;flex-direction:column;gap:6px}
 .consent{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.5}
 [hidden]{display:none!important}
-.buyer{margin-top:28px;border-top:2px dashed var(--ink);padding-top:22px;gap:14px}
-.buyer .field{display:flex;flex-direction:column;gap:6px}
+/* big price on the join card */
+.price-big{display:flex;align-items:flex-end;gap:14px;margin-top:26px}
+.price-big .amt{font-family:'Archivo Black',sans-serif;font-size:84px;line-height:.85;letter-spacing:-3px}
+.price-big .per{font:600 13px/1.4 var(--mono);color:var(--muted);padding-bottom:6px}
+.btn-big{width:100%;min-height:60px;font-size:18px}
+/* checkout box */
+html:has(dialog[open]){overflow:hidden}
+.buy{border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:0;width:min(470px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:10px 10px 0 var(--ink);overflow:auto;overscroll-behavior:contain}
+.buy::backdrop{background:rgba(27,26,23,.62)}
+.buy-in{padding:28px 26px 20px;position:relative}
+.buy-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 26px/1 var(--mono);cursor:pointer;display:grid;place-items:center}
+.buy-eyebrow{font:600 12px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin:0;display:flex;gap:8px;align-items:center}
+.buy-price{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:104px;line-height:.85;letter-spacing:-4px;margin:14px 0 0;display:flex;align-items:flex-end;gap:12px}
+.buy-price small{font:600 13px/1.4 var(--mono);letter-spacing:0;color:var(--muted);padding-bottom:8px}
+.buy-get{list-style:none;padding:0;margin:14px 0 0;font-size:17px;line-height:1.35;display:grid;gap:5px}
+.buy-get li::before{content:"✓ ";color:var(--red);font-weight:700}
+.buyer{margin-top:20px;border-top:2px dashed var(--ink);padding-top:18px;gap:12px}
+.buyer .field{display:flex;flex-direction:column;gap:5px}
+.buyer input{font-size:17px;min-height:50px;padding:11px 13px}
 .buyer input[aria-invalid="true"]{border-color:var(--red);background:#FBEDEA}
-.pstep{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:10px}
-.pstep b{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--ink);color:var(--paper);font-size:14px}
-.pp-wrap .pstep{margin:0 0 14px}
-.pp-wrap{margin-top:26px;max-width:420px;background:#fff;border:2px solid var(--ink);padding:16px 16px 4px}
+.buy-pay{margin-top:16px;min-height:112px}
+.buy .form-msg{font-size:22px;line-height:1.2;margin:4px 0 0}
+.buy .consent{margin:8px 0 0}
+.buy-done h2{font-size:40px;line-height:1;letter-spacing:-1px;margin:12px 0 16px}
+.buy-done .fid-big{display:block;font:600 22px var(--mono);letter-spacing:1px;background:var(--paper);border:2px dashed var(--ink);padding:12px 14px;margin:6px 0 18px;text-align:center}
+.buy-done p{font-size:18px;margin:0 0 14px;color:var(--ink2)}
+.buy-done .btn{width:100%;margin-bottom:10px}
+.btn.ghost{background:transparent;color:var(--ink)}
+@media (max-width:600px){
+  .buy{width:100%;max-width:100%;max-height:94dvh;margin:auto 0 0;box-shadow:none;border-width:2px 0 0}
+  .buy-in{padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+  .buy-x{top:8px;right:8px}
+  .buy-price{font-size:76px;margin-top:10px}
+  .buy-get{font-size:15.5px;gap:2px;margin-top:10px}
+  .buyer{margin-top:14px;padding-top:14px;gap:9px}
+  .buyer input{min-height:46px;padding:9px 12px}
+  .buy-pay{margin-top:12px}
+  .price-big .amt{font-size:72px}
+}
 .form-msg a{color:var(--ink)}.form-msg .fid{font:600 16px var(--mono);color:var(--ink);letter-spacing:.5px;white-space:nowrap}
 .form-msg{font-family:var(--hand);font-size:26px;color:var(--red);font-weight:700;min-height:1em}
 .hp{position:absolute;left:-9999px}
@@ -748,21 +780,13 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
           <li>A vote on what we build first</li>
           <li>Full refund within 30 days of launch</li>
         </ul>
-        <div class="cta-row" style="margin-top:26px">
-          <a href="#waitlist" class="btn" data-checkout>
+        <div class="price-big"><span class="amt">$99</span><span class="per">one-time payment<br>no subscription</span></div>
+        <div class="cta-row" style="margin-top:20px">
+          <a href="#waitlist" class="btn btn-big" data-checkout>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span data-checkout-label>Claim my founding seat: $99</span></a>
+            <span data-checkout-label>Buy my founding seat</span></a>
         </div>
-        <form id="buyer" class="buyer" data-buyer hidden novalidate>
-          <p class="pstep"><b>1</b> Your details</p>
-          <div class="field"><label for="b-name">Full name, as it should appear on your certificate</label><input id="b-name" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Priya Sharma" required></div>
-          <div class="field"><label for="b-email">Email (your certificate and badge are sent here)</label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
-          <div class="field"><label for="b-phone">Phone, with country code</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+971 50 123 4567" required></div>
-          <p class="consent">Used only for your seat, your certificate and updates about The Humans. Never shared, never sold.</p>
-        </form>
-        <div class="pp-wrap" data-paypal hidden><p class="pstep"><b>2</b> Pay $99 securely</p><div id="paypal-buttons"></div></div>
-        <p class="form-msg" data-checkout-msg role="status" aria-live="polite" style="margin-top:14px"></p>
-        <p class="consent" style="margin-top:6px" data-pay-note>Secure checkout by PayPal: pay with PayPal or a debit/credit card. Your certificate and badge arrive by email right away.</p>
+        <p class="consent" style="margin-top:10px" data-pay-note>Pay with PayPal or any debit/credit card. Takes about a minute. Your certificate and badge arrive by email right away.</p>
       </div>
     </div>
   </div>
@@ -777,7 +801,7 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
       <p class="about">A paid community of verified real people. No bots, no AI posts, no ads. Made by humans, for humans.</p>
     </div>
     <div><h4>Explore</h4><ul><li><a href="#why">Why</a></li><li><a href="#inside">What's inside</a></li><li><a href="#how">How it works</a></li><li><a href="#seats">Seats</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="mailto:hello@jointhehumans.com" data-email>Email us</a></li><li><a href="#join">Waitlist</a></li><li><a href="/verify">Verify a badge</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="mailto:hello@jointhehumans.com" data-email>Email us</a></li><li><a href="#waitlist">Waitlist</a></li><li><a href="/verify">Verify a badge</a></li></ul></div>
     <div><h4>Plain words</h4><ul><li><a href="#faq">Privacy</a></li><li><a href="#faq">Refunds</a></li><li><a href="#faq">Not an investment</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 The Humans · jointhehumans.com</span><span>Founding membership is not an investment and carries no financial return.</span></div>
@@ -787,6 +811,37 @@ footer{border-top:2px solid var(--ink);background:var(--card)}
   <div class="st"><b><span class="pulse" aria-hidden="true"></span>Closing soon</b><span>Founding seats won't last</span></div>
   <a href="#join" class="btn">Join now</a>
 </div>
+
+<dialog class="buy" id="buy" aria-labelledby="buy-h">
+  <div class="buy-in" data-buy-main>
+    <button class="buy-x" type="button" data-close aria-label="Close">×</button>
+    <p class="buy-eyebrow"><span class="pulse" aria-hidden="true"></span>Founding seat · closing soon</p>
+    <h2 class="buy-price" id="buy-h">$99<small>one-time<br>no subscription</small></h2>
+    <ul class="buy-get">
+      <li>Your numbered Founding seat and badge, for life</li>
+      <li>One year of full access from launch</li>
+      <li>Full refund within 30 days of launch</li>
+    </ul>
+    <form id="buyer" class="buyer" novalidate>
+      <div class="field"><label for="b-name">Name on your certificate</label><input id="b-name" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Priya Sharma" required></div>
+      <div class="field"><label for="b-email">Email (we send your certificate here)</label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+      <div class="field"><label for="b-phone">Phone, with country code</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+971 50 123 4567" required></div>
+    </form>
+    <div class="buy-pay" id="paypal-buttons"></div>
+    <p class="form-msg" data-checkout-msg role="status" aria-live="polite"></p>
+    <p class="consent">Secure checkout by PayPal. We never see your card. Your details are used only for your seat and updates about The Humans.</p>
+  </div>
+  <div class="buy-in buy-done" data-buy-done hidden>
+    <button class="buy-x" type="button" data-close aria-label="Close">×</button>
+    <p class="buy-eyebrow">Payment received · thank you</p>
+    <h2>Welcome, Founding Human <span data-done-seat></span>!</h2>
+    <p style="margin:0">Your Founder ID</p>
+    <code class="fid-big" data-done-fid></code>
+    <a class="btn" data-done-cert target="_blank" rel="noopener">Open my certificate →</a>
+    <p data-done-note></p>
+    <button class="btn ghost" type="button" data-close>Done</button>
+  </div>
+</dialog>
 
 <script>
 /* ============ EDIT THESE ============ */
@@ -815,21 +870,20 @@ if (mcta) {
   update();
 }
 
-// PayPal checkout: the buttons appear once PayPal is set up on the server (see DEPLOY.md).
+// Checkout box: every "Join now" button opens it (once PayPal is set up on the server, see DEPLOY.md).
+const buyBox = document.getElementById("buy");
 const checkoutMsg = document.querySelector("[data-checkout-msg]");
 const say = (html) => { checkoutMsg.innerHTML = html; };
 const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
   .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok && !d.retry) throw new Error(d.error || "Something went wrong. Please try again."); return d; });
-// Step 1: name (for the certificate), email and phone, checked before PayPal opens.
 const buyerForm = document.getElementById("buyer");
 const buyer = () => Object.fromEntries(new FormData(buyerForm));
-const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function checkBuyer() {
   const b = buyer(), name = b.name.trim(), digits = b.phone.replace(/\D/g, "").length;
   const problems = [
-    [name.length < 2, "name", "Please enter your full name, as you'd like it on your certificate."],
-    [!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim()), "email", "Please enter a valid email address. Your certificate is sent there."],
-    [digits < 7 || digits > 15, "phone", "Please enter your phone number with the country code, e.g. +971 50 123 4567."],
+    [name.length < 2, "name", "Please enter your name, as you'd like it on your certificate."],
+    [!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim()), "email", "Please enter a valid email. Your certificate is sent there."],
+    [digits < 7 || digits > 15, "phone", "Please add your phone number with the country code, e.g. +971 50 123 4567."],
   ];
   buyerForm.querySelectorAll("input").forEach(i => i.removeAttribute("aria-invalid"));
   const bad = problems.find(p => p[0]);
@@ -840,6 +894,48 @@ function checkBuyer() {
 }
 buyerForm.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
 buyerForm.addEventListener("submit", e => e.preventDefault());
+
+let payReady = false, rendered = false, sdkFailed = false;
+function showDone(d) {
+  document.querySelector("[data-buy-main]").hidden = true;
+  const done = document.querySelector("[data-buy-done]"); done.hidden = false;
+  done.querySelector("[data-done-seat]").textContent = d.seat ? `No. ${d.seat}` : "";
+  done.querySelector("[data-done-fid]").textContent = d.founderId || "";
+  done.querySelector("[data-done-fid]").hidden = !d.founderId; done.querySelector("[data-done-fid]").previousElementSibling.hidden = !d.founderId;
+  const cert = done.querySelector("[data-done-cert]"); cert.hidden = !d.certificate; if (d.certificate) cert.href = d.certificate;
+  done.querySelector("[data-done-note]").textContent = d.note || "";
+}
+function renderPayPal() {
+  if (rendered || !buyBox.open) return;
+  if (!window.paypal) return say(sdkFailed ? "PayPal didn't load. Please refresh the page, or pause your ad blocker for a moment." : "Loading secure checkout…");
+  rendered = true; say("");
+  window.paypal.Buttons({
+    style: { layout: "vertical", color: "black", shape: "rect", label: "pay", height: 50 },
+    onClick: (data, actions) => checkBuyer() ? actions.resolve() : actions.reject(),
+    createOrder: () => { say(""); return post("/api/paypal/create-order", buyer()).then(d => d.id, err => { checkBuyer(); throw err; }); },
+    onApprove: (data, actions) => {
+      say("Confirming your payment…");
+      return post("/api/paypal/capture-order", { orderID: data.orderID }).then(d => {
+        if (d.retry) { say("That card was declined. Please try another card or PayPal."); return actions.restart(); }
+        if (d.pending) return showDone({ note: "PayPal is still processing your payment. As soon as it clears, your seat number and certificate arrive by email." });
+        const email = buyer().email.trim();
+        showDone({ ...d, note: `${d.emailed ? "We've also emailed your certificate and badge to" : "Your certificate and badge are on their way to"} ${email}.` });
+      });
+    },
+    onCancel: () => say("No problem. Your seat is still here whenever you're ready."),
+    onError: (err) => { console.error(err); say((err && err.message && !/^\s*\{/.test(err.message) ? err.message : "Something went wrong with PayPal. You haven't been charged. Please try again.") + ` Need help? <a href="mailto:${CONFIG.contactEmail}">Email us</a>.`); },
+  }).render("#paypal-buttons");
+}
+function openBuy(e) {
+  if (!payReady) return; // payments not set up: links just scroll to the waitlist / join section
+  if (e) e.preventDefault();
+  if (!buyBox.open) buyBox.showModal();
+  renderPayPal();
+  if (!document.querySelector("[data-buy-main]").hidden && matchMedia("(min-width:601px)").matches) document.getElementById("b-name").focus();
+}
+document.querySelectorAll('a[href="#join"], [data-checkout]').forEach(a => a.addEventListener("click", openBuy));
+buyBox.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => buyBox.close()));
+buyBox.addEventListener("click", e => { if (e.target === buyBox) buyBox.close(); }); // click outside closes
 const noPayments = () => document.querySelectorAll("[data-checkout-label]").forEach(el => el.textContent = "Seats open 1 Jan: join the waitlist");
 
 if (isLive) {
@@ -847,38 +943,15 @@ if (isLive) {
     if (!cfg.enabled) return noPayments();
     const s = document.createElement("script");
     s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.clientId)}&currency=${cfg.currency}&intent=capture&components=buttons&enable-funding=card&disable-funding=paylater,credit`;
-    s.onerror = () => say("PayPal didn't load. Please refresh the page, or turn off any ad blocker for a moment.");
-    s.onload = () => {
-      if (!window.paypal) return;
-      document.querySelector("[data-checkout]").closest(".cta-row").style.display = "none";
-      document.querySelector("[data-paypal]").hidden = false;
-      buyerForm.hidden = false;
-      window.paypal.Buttons({
-        style: { layout: "vertical", color: "black", shape: "rect", label: "pay", height: 48 },
-        onClick: (data, actions) => checkBuyer() ? actions.resolve() : actions.reject(),
-        createOrder: () => { say(""); return post("/api/paypal/create-order", buyer()).then(d => d.id, err => { checkBuyer(); throw err; }); },
-        onApprove: (data, actions) => {
-          say("Confirming your payment…");
-          return post("/api/paypal/capture-order", { orderID: data.orderID }).then(d => {
-            if (d.retry) { say("That card was declined. Please try another card or PayPal."); return actions.restart(); }
-            if (d.pending) return say("Thank you! PayPal is still processing your payment. As soon as it clears, your seat and certificate arrive by email.");
-            document.querySelector("[data-paypal]").hidden = true;
-            buyerForm.hidden = true;
-            say(`Welcome, Founding Human No. ${d.seat}!<br><span style="font-size:20px">Your Founder ID: <code class="fid">${d.founderId}</code></span>` +
-              (d.certificate ? `<br><a href="${d.certificate}" target="_blank" rel="noopener">Open my certificate →</a>` : "") +
-              `<br><span style="font-size:20px">${d.emailed ? "We've also emailed your certificate and badge to" : "Your certificate and badge are on their way to"} <b>${esc(buyer().email)}</b>.</span>`);
-          });
-        },
-        onCancel: () => say("No problem. Your seat is still waiting whenever you're ready."),
-        onError: (err) => { console.error(err); say((err && err.message && !/^\s*\{/.test(err.message) ? err.message : "Something went wrong with PayPal. You haven't been charged. Please try again.") + ` Need help? <a href="mailto:${CONFIG.contactEmail}">Email us</a>.`); },
-      }).render("#paypal-buttons");
-    };
+    s.onerror = () => { sdkFailed = true; renderPayPal(); };
+    s.onload = renderPayPal;
+    payReady = true; // the box can open straight away; PayPal's buttons appear as soon as they've loaded
     document.head.appendChild(s);
   }).catch(noPayments);
 } else noPayments();
 if (new URLSearchParams(location.search).has("welcome")) {
-  checkoutMsg.textContent = "Welcome, Founding Human. Check your inbox for your certificate and badge.";
-  document.getElementById("join").scrollIntoView();
+  showDone({ note: "Check your inbox for your seat number, certificate and badge." });
+  buyBox.showModal();
 }
 document.querySelectorAll("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.contactEmail; if (el.textContent.includes("@")) el.textContent = CONFIG.contactEmail; });
 
