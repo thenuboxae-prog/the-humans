@@ -1,11 +1,11 @@
 // POST /api/paypal/create-order {name, email, phone} -> saves the buyer's details and starts a $99 PayPal order.
 // The price is set here, never by the browser.
-import { paypalConfigured, paypal, createOrderBody } from "../lib/paypal.js";
+import { paypalConfigured, paymentsOpen, paypal, createOrderBody } from "../lib/paypal.js";
 import { db, dbConfigured, hit } from "../lib/db.js";
 import { cleanBuyer } from "../lib/founders.js";
 
 export async function POST(request) {
-  if (!paypalConfigured() || !dbConfigured()) return Response.json({ error: "Payments aren't switched on yet." }, { status: 503 });
+  if (!paymentsOpen() || !paypalConfigured() || !dbConfigured()) return Response.json({ error: "Payments aren't switched on yet." }, { status: 503 });
   const ip = ((request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown").slice(0, 64);
   if ((await hit(`ppc:${ip}`, 600)) > 30) return Response.json({ error: "Too many tries. Please wait a few minutes." }, { status: 429 });
   const buyer = cleanBuyer(await request.json().catch(() => ({})));

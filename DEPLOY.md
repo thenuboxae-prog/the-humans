@@ -78,6 +78,7 @@ You need a **PayPal Business account**. It's free, and you can open it as an ind
    - Events: `Payment capture completed`, `Payment capture refunded`, `Payment capture reversed`
    - Save, copy the **Webhook ID**, add it in hPanel as `PAYPAL_WEBHOOK_ID`, then redeploy.
 4. **Go live:** switch to **Live** at the top of developer.paypal.com → create the app again → set `PAYPAL_ENV` = `live` and paste the **live** Client ID and Secret → add the webhook again in Live and update `PAYPAL_WEBHOOK_ID` → redeploy.
+   Checkout stays closed until you also add `PAYMENTS_OPEN` = `yes` and redeploy. The page text is written for the free waitlist, so update it at the same time.
 5. **Clear your test seats** so real founders start at No. 0001: hPanel → Databases → phpMyAdmin → your database → SQL tab:
    ```sql
    DELETE FROM founders; ALTER TABLE founders AUTO_INCREMENT = 1;

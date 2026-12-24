@@ -139,12 +139,12 @@ export function waitlistWelcomeEmail({ name }) {
 <h1 style="margin:0 0 20px;font-family:'Arial Black',Arial,sans-serif;font-size:28px;line-height:1.1;color:#1B1A17">Welcome, human.</h1>
 ${p(`Hi ${esc(firstName(name))},`)}
 ${p("Thanks for joining the waitlist for The Humans: a community of verified real people. No bots, no AI posts, no ads.")}
-${p("Founding seats are open now and closing soon. Founders get a numbered seat and badge for life, a vote on what we build, and the best price it will ever be.")}
-${button(`${SITE()}/#join`, "Become a Founding Human →")}
+${p("Founding seats open on 1 January 2027, and we'll email you when they do. There is nothing to pay today. Founders get a numbered seat and badge for life, a vote on what we build, and the best price it will ever be.")}
+${button(`${SITE()}/#seats`, "See how founding seats work →")}
 ${p("Reply any time. A real person reads every message.")}
 <p style="margin:18px 0 22px;font-family:Georgia,serif;font-size:20px;color:#C8402A;font-style:italic">The founder</p>
 </td></tr>`);
-  return { subject: "You're on the list. Welcome, human.", html, text: `Hi ${firstName(name)},\n\nThanks for joining the waitlist for The Humans. Founding seats are open now and closing soon:\n${SITE()}/#join\n\nThe founder` };
+  return { subject: "You're on the list. Welcome, human.", html, text: `Hi ${firstName(name)},\n\nThanks for joining the waitlist for The Humans. Founding seats open on 1 January 2027, and we'll email you when they do. There is nothing to pay today:\n${SITE()}/#seats\n\nThe founder` };
 }
 
 function alertTable(rows) {

@@ -9,6 +9,8 @@ import { SITE } from "./templates.js";
 
 export const PRODUCT_ID = "founding-seat";
 export const paypalConfigured = () => Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET);
+// Nobody can start a payment until PAYMENTS_OPEN = "yes" is set in hPanel. Payments already started, refunds and webhooks keep working.
+export const paymentsOpen = () => process.env.PAYMENTS_OPEN === "yes";
 export const isLive = () => process.env.PAYPAL_ENV === "live";
 export const price = () => Number(process.env.PRICE_USD || 99).toFixed(2);
 export const CURRENCY = "USD";
