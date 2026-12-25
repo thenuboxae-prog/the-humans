@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import { db, dbConfigured } from "../lib/db.js";
 import { SITE, seatNo } from "../lib/templates.js";
+import { sessionOk } from "../lib/admin-auth.js";
 
 const csvCell = (v) => {
   let s = String(v ?? "");
@@ -15,7 +16,8 @@ const same = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.
 export async function GET(request) {
   const params = new URL(request.url).searchParams;
   const expected = process.env.ADMIN_TOKEN || "";
-  if (expected.length < 16 || !same(params.get("token") || "", expected)) return new Response("Not allowed", { status: 401 });
+  const tokenOk = expected.length >= 16 && same(params.get("token") || "", expected);
+  if (!tokenOk && !sessionOk(request)) return new Response("Not allowed: sign in at /admin first", { status: 401 }); // admin dashboard or ?token=
   if (!dbConfigured()) return new Response("Database not set up", { status: 503 });
 
   const p = await db();

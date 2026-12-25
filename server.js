@@ -82,7 +82,10 @@ http.createServer(async (req, res) => {
   try {
     const proto = (req.headers["x-forwarded-proto"] || "http").split(",")[0].trim();
     const url = new URL(req.url, `${proto}://${req.headers.host || "localhost"}`);
-    const load = routes[url.pathname.replace(/\/+$/, "")];
+    const route = url.pathname.replace(/\/+$/, "");
+    const load = routes[route]
+      || (route.startsWith("/api/admin/") && (() => import("./landing/api/admin-api.js")))
+      || ((route === "/admin" || route.startsWith("/admin/")) && (() => import("./landing/api/admin-page.js")));
     if (load) await handleApi(req, res, load, url);
     else await handleStatic(req, res, url.pathname);
   } catch (err) {

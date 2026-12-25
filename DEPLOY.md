@@ -45,7 +45,7 @@ In the Node.js app → **Environment variables**, add these, then **redeploy**:
 | `SMTP_USER` | `hello@jointhehumans.com` |
 | `SMTP_PASS` | the email account password |
 | `NOTIFY_EMAIL` | your personal email (where alerts about sign-ups and founders go) |
-| `ADMIN_TOKEN` | a long random password (16+ characters) for downloading your lists |
+| `ADMIN_TOKEN` | a long random password (16+ characters): your admin dashboard password |
 | `LEMONSQUEEZY_WEBHOOK_SECRET` | add it in step 6 |
 
 Optional: `WAITLIST_WELCOME` = `off` to stop sending the "You're on the list" email to people who join.
@@ -57,7 +57,7 @@ These values stay private on Hostinger. They're never in the code, which is publ
 2. Open https://jointhehumans.com and join the waitlist with your own email. You should get:
    - "You're on the list. Welcome, human." at that address
    - "New waitlist sign-up" at your `NOTIFY_EMAIL`
-3. Download the waitlist: `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN`
+3. Open the admin dashboard: https://jointhehumans.com/admin and sign in with your `ADMIN_TOKEN`.
 4. If something fails, check the app's **deployment / runtime logs** in hPanel.
 
 ## 6. Payments (PayPal)
@@ -101,6 +101,21 @@ When someone pays:
 - If an email fails to send, PayPal's webhook retries and sends it later.
 - A refund deactivates their certificate.
 
+## 7. Admin dashboard
+
+Go to **https://jointhehumans.com/admin** and sign in with your `ADMIN_TOKEN`. You stay signed in for 12 hours on that browser. Changing `ADMIN_TOKEN` in hPanel signs everyone out.
+
+- **Live numbers**, refreshed every 10 seconds: Founding Humans, revenue, new today, waitlist, unfinished checkouts, refunds. A pop-up appears when someone new pays.
+- **New founders per day** chart (last 30 days) and a **latest activity** feed.
+- **Founders list**: search by name, email, phone, Founder ID or seat. Each founder has buttons for **Certificate**, **Badge**, **Verify** and **Resend email**.
+- **Verify a certificate**: type a Founder ID or seat number to see whether it's real and active, and who it belongs to.
+- **Print certificates**: choose a seat range (up to 200). It opens one page with all of them; Print → Save as PDF gives you one file.
+- **Download lists** as CSV: founders, waitlist, unfinished checkouts.
+- **Include test orders**: tick it to count sandbox purchases. Before going live, PayPal test orders are shown by default.
+
+Too many wrong passwords from one connection locks sign-in for 15 minutes.
+
+You can also download without signing in, using the token in the link:
 Download founders: `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN&list=founders`
 Download checkouts (everyone who typed their details before paying, with paid yes/no, useful for following up): `https://jointhehumans.com/api/export?token=YOUR_ADMIN_TOKEN&list=checkouts`
 

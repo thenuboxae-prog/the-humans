@@ -33,16 +33,9 @@ export function badgeSvg(f) {
 }
 
 /* ---------------- certificate page ---------------- */
-export function certificatePage(f, qrSvg = "") {
-  const n = seatNo(f.seat), name = f.name?.trim() || "A Founding Human", id = esc(f.founder_id || "");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Founding Human No. ${n} · The Humans</title><meta name="robots" content="noindex">
-<meta property="og:title" content="${esc(name)} is Founding Human No. ${n} of The Humans">
-<meta property="og:description" content="One of the first people to help build The Humans, a community of verified real people.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#E9E4D8;color:#1B1A17;font-family:'Newsreader',Georgia,serif;padding:32px 16px 48px}
+const CERT_FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">`;
+const CERT_CSS = `*{box-sizing:border-box}body{margin:0;background:#E9E4D8;color:#1B1A17;font-family:'Newsreader',Georgia,serif;padding:32px 16px 48px}
 .tools{max-width:1000px;margin:0 auto 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .tools button,.tools a{font:600 15px 'IBM Plex Mono',monospace;background:#1B1A17;color:#F2EEE5;border:2px solid #1B1A17;padding:12px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .tools .ghost{background:transparent;color:#1B1A17}
@@ -64,9 +57,10 @@ export function certificatePage(f, qrSvg = "") {
 .stamp svg{width:100%;height:auto;display:block}
 @media (max-width:640px){.cert{aspect-ratio:auto;padding:16px}.inner{padding:22px 14px}.body{max-width:100%}.stamp{width:120px;margin:0;order:-1}.foot{flex-direction:column;align-items:center;gap:14px;margin-top:22px}.sig,.meta{text-align:center}.meta{flex-direction:column-reverse;align-items:center}}
 @media print{@page{size:A4 landscape;margin:0}body{background:#fff;padding:0}.tools{display:none}.cert{box-shadow:none;max-width:none;width:297mm;height:210mm;border:0}}
-</style></head><body>
-<div class="tools"><button onclick="print()">Print / Save as PDF</button><a class="ghost" href="/badge.svg?c=${f.cert_token}" download="founding-human-${n}.svg">Download badge (SVG)</a><button class="ghost" id="png">Download badge (PNG)</button></div>
-<main class="cert">
+`;
+function certMain(f, qrSvg = "") {
+  const n = seatNo(f.seat), name = f.name?.trim() || "A Founding Human", id = esc(f.founder_id || "");
+  return `<main class="cert">
   <div class="inner">
     <div class="logo">the humans<i>.</i></div>
     <div class="kicker">Certificate of Founding Membership</div>
@@ -80,7 +74,33 @@ export function certificatePage(f, qrSvg = "") {
       <div class="meta"><div><span class="nw">Seat No. ${n}</span><br><span class="nw">Founder ID</span><br><b class="nw">${id}</b><br><span class="nw">Joined ${esc(niceDate(f.paid_at))}</span><br><span class="nw">${esc(host())}/verify</span></div>${qrSvg ? `<div class="qr" title="Scan to verify">${qrSvg}</div>` : ""}</div>
     </div>
   </div>
-</main>
+</main>`;
+}
+
+// Many certificates in one page, one per A4 sheet: print it once to get them all as a single PDF (admin only).
+export function certificatesPrintPage(list) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${list.length} Founding Human certificates · The Humans</title><meta name="robots" content="noindex">${CERT_FONTS}
+<style>${CERT_CSS}
+.cert{margin-bottom:40px}@media print{.cert{margin:0;break-after:page}.cert:last-of-type{break-after:auto}}</style></head><body>
+<div class="tools"><button onclick="print()">Print all / Save as one PDF (${list.length})</button></div>
+${list.map(({ f, qr }) => certMain(f, qr)).join("\n")}
+</body></html>`;
+}
+
+export function certificatePage(f, qrSvg = "") {
+  const n = seatNo(f.seat), name = f.name?.trim() || "A Founding Human", id = esc(f.founder_id || "");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Founding Human No. ${n} · The Humans</title><meta name="robots" content="noindex">
+<meta property="og:title" content="${esc(name)} is Founding Human No. ${n} of The Humans">
+<meta property="og:description" content="One of the first people to help build The Humans, a community of verified real people.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+${CERT_CSS}
+</style></head><body>
+<div class="tools"><button onclick="print()">Print / Save as PDF</button><a class="ghost" href="/badge.svg?c=${f.cert_token}" download="founding-human-${n}.svg">Download badge (SVG)</a><button class="ghost" id="png">Download badge (PNG)</button></div>
+${certMain(f, qrSvg)}
 <script>
 document.getElementById("png").onclick = async () => {
   const svg = await (await fetch("/badge.svg?c=${f.cert_token}")).text();
